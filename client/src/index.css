@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-dark-start: #050b1a;
+  --bg-dark-end: #0a1638;
+  --primary-blue: #2563eb;
+  --secondary-blue: #1d4ed8;
+  --paddy-gold: #f59e0b;
+  --gold-highlight: #fbbf24;
+  --electric-cyan: #38bdf8;
+  --brand-violet: #6366f1;
+  --surface-card: rgba(16, 29, 66, 0.75);
+  --surface-glass-input: rgba(16, 29, 66, 0.88);
+  --border-glow: #1e3575;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  background-color: var(--bg-dark-start);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Background Gradients & Ambient Waves */
+.bg-deep-navy {
+  background: radial-gradient(circle at 50% 120%, rgba(37, 99, 235, 0.28) 0%, rgba(5, 11, 26, 0.95) 75%),
+              linear-gradient(180deg, #050b1a 0%, #0a1638 100%);
+}
+
+.bg-ambient-waves {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.12), transparent 45%),
+              radial-gradient(circle at 90% 80%, rgba(56, 189, 248, 0.1), transparent 50%),
+              radial-gradient(circle at 50% 100%, rgba(37, 99, 235, 0.2), transparent 70%);
+  z-index: 0;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: var(--surface-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+}
+
+.glass-input {
+  background: var(--surface-glass-input);
+  border: 1px solid #1e3575;
+  color: #ffffff;
+  transition: all 0.2s ease-in-out;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.45);
+}
+
+/* Custom Buttons */
+.btn-gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+  font-weight: 700;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.6);
+}
+
+.btn-blue {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-weight: 700;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+}
+
+.btn-blue:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.6);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050b1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e3575;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
