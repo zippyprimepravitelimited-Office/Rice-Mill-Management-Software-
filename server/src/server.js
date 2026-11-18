@@ -1,5 +1,9 @@
 import express from 'express';
 import cors from 'cors';
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
 import { initDatabase } from './database/adapter.js';
 import { runSeed } from './database/seed.js';
 
@@ -7,6 +11,9 @@ import authRoutes from './routes/auth.routes.js';
 import onboardingRoutes from './routes/onboarding.routes.js';
 import dashboardRoutes from './routes/dashboard.routes.js';
 import modulesRoutes from './routes/modules.routes.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -23,7 +30,7 @@ app.use(express.json());
 initDatabase();
 runSeed();
 
-// Routes
+// API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/companies', onboardingRoutes);
 app.use('/api/dashboard', dashboardRoutes);
@@ -40,6 +47,16 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Serve frontend static assets if built
+const clientDistPath = path.resolve(__dirname, '../../client/dist');
+if (fs.existsSync(clientDistPath)) {
+  app.use(express.static(clientDistPath));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) return next();
+    res.sendFile(path.join(clientDistPath, 'index.html'));
+  });
+}
+
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error('Unhandled Server Error:', err);
@@ -52,6 +69,9 @@ if (process.env.NODE_ENV !== 'test') {
     console.log(`Rice Mill Management Software Server is running on port ${PORT}`);
     console.log(`Health: http://localhost:${PORT}/api/health`);
     console.log(`Multi-Tenant Isolation: ACTIVE`);
+    if (fs.existsSync(clientDistPath)) {
+      console.log(`Serving Client Frontend from: ${clientDistPath}`);
+    }
     console.log(`=======================================================`);
   });
 }

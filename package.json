@@ -1,0 +1,17 @@
+{
+  "name": "rice-mill-management-software",
+  "version": "1.0.0",
+  "description": "Universal Commercial Multi-Tenant Rice Mill Enterprise Platform (MVP 1.0)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "start": "node server/src/server.js",
+    "server": "node server/src/server.js",
+    "client": "npm --prefix client dev",
+    "test": "node server/src/test/run_tests.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
