@@ -61,10 +61,10 @@ The interface faithfully incorporates the visual aesthetics, colors, and typogra
 | # | Module | Status | Phase | Description |
 |---|---|---|---|---|
 | 1 | **Dashboard** | **Active** | Phase 2 | Real-time KPIs, live charts, low stock alerts, quick operations launcher |
-| 2 | **Farmers & Suppliers** | *Planned* | Phase 3 | Farmer profiles, commission agents, village data, bank accounts, ledgers |
-| 3 | **Customers** | *Planned* | Phase 3 | Wholesale buyers, retail networks, custom milling parties, GSTIN profiles |
-| 4 | **Paddy Purchase** | *Planned* | Phase 3 | Own paddy procurement, configurable moisture cuts, bag counts, pricing |
-| 5 | **Weighbridge** | *Planned* | Phase 3 | Inward/Outward tickets, gross/tare/net weight computation, vehicle logs |
+| 2 | **Farmers & Suppliers** | **Active** | Phase 3 | Farmer profiles, commission agents, village data, bank accounts, ledgers |
+| 3 | **Customers** | **Active** | Phase 3 | Wholesale buyers, retail networks, custom milling parties, GSTIN profiles |
+| 4 | **Paddy Purchase** | **Active** | Phase 3 | Own paddy procurement, configurable moisture cuts, bag counts, pricing, lot creation |
+| 5 | **Weighbridge** | **Active** | Phase 3 | Inward/Outward tickets, gross/tare/net weight computation, vehicle logs, slip printing |
 | 6 | **Quality Control** | *Planned* | Phase 4 | Moisture testing, foreign matter deductions, grain grading |
 | 7 | **Inventory Management** | *Planned* | Phase 4 | Strict Own vs Customer stock isolation, lot/batch tracking, adjustments |
 | 8 | **Godown Management** | *Planned* | Phase 4 | Warehouse locations, silo capacities, stack management, transfers |
@@ -122,13 +122,15 @@ Run the test suite to verify cryptographic security, database persistence, and m
 cd server
 npm test
 ```
-**Test Results (16/16 Passed)**:
+**Test Results (26/26 Passed)**:
 - Companies and Users relational seeding
 - PBKDF2 password hashing & constant-time verification
 - JWT signing, payload extraction, and expiration rejection
-- **Strict Tenant Isolation**: Confirmed that Tenant 2 has zero access to Tenant 1 purchases or inventory lots
+- **Strict Tenant Isolation**: Confirmed that Tenant 2 has zero access to Tenant 1 purchases, customers, suppliers or inventory lots
 - **Strict Stock Separation**: Confirmed that Own Inventory and Customer-Owned Inventory maintain separate lot ownership
 - Automated Yield calculation matching exact business formulas
+- **Weighbridge Computations**: Automatic Gross - Tare = Net KG and Quintals conversion
+- **Procurement & Deductions**: Real-time Moisture & Foreign Matter deductions, billable weights, rates, advance payments, and auto Inward Lot creation
 
 ---
 

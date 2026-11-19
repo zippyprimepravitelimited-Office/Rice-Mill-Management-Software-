@@ -77,5 +77,116 @@ export const api = {
 
   // Modules
   getModules: () =>
-    request<{ modules: ModuleItem[]; company: string; role: string }>('/modules')
+    request<{ modules: ModuleItem[]; company: string; role: string }>('/modules'),
+
+  // Masters
+  getVarieties: () =>
+    request<{ varieties: any[] }>('/masters/varieties'),
+
+  createVariety: (payload: any) =>
+    request<{ message: string; variety: any }>('/masters/varieties', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  getGodowns: () =>
+    request<{ godowns: any[] }>('/masters/godowns'),
+
+  createGodown: (payload: any) =>
+    request<{ message: string; godown: any }>('/masters/godowns', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  // Farmers & Suppliers
+  getFarmers: (params?: { search?: string; party_type?: string }) => {
+    const q = new URLSearchParams();
+    if (params?.search) q.append('search', params.search);
+    if (params?.party_type) q.append('party_type', params.party_type);
+    const qs = q.toString() ? `?${q.toString()}` : '';
+    return request<{ farmers: any[]; summary: any }>(`/farmers-suppliers${qs}`);
+  },
+
+  createFarmer: (payload: any) =>
+    request<{ message: string; farmer: any }>('/farmers-suppliers', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  getFarmer: (id: number) =>
+    request<{ farmer: any; purchases: any[] }>(`/farmers-suppliers/${id}`),
+
+  updateFarmer: (id: number, payload: any) =>
+    request<{ message: string; farmer: any }>(`/farmers-suppliers/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    }),
+
+  // Customers
+  getCustomers: (params?: { search?: string; customer_type?: string }) => {
+    const q = new URLSearchParams();
+    if (params?.search) q.append('search', params.search);
+    if (params?.customer_type) q.append('customer_type', params.customer_type);
+    const qs = q.toString() ? `?${q.toString()}` : '';
+    return request<{ customers: any[]; summary: any }>(`/customers${qs}`);
+  },
+
+  createCustomer: (payload: any) =>
+    request<{ message: string; customer: any }>('/customers', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  getCustomer: (id: number) =>
+    request<{ customer: any; sales: any[]; customJobs: any[] }>(`/customers/${id}`),
+
+  updateCustomer: (id: number, payload: any) =>
+    request<{ message: string; customer: any }>(`/customers/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    }),
+
+  // Weighbridge
+  getWeighbridgeTickets: (params?: { search?: string; status?: string; direction?: string }) => {
+    const q = new URLSearchParams();
+    if (params?.search) q.append('search', params.search);
+    if (params?.status) q.append('status', params.status);
+    if (params?.direction) q.append('direction', params.direction);
+    const qs = q.toString() ? `?${q.toString()}` : '';
+    return request<{ tickets: any[]; summary: any }>(`/weighbridge${qs}`);
+  },
+
+  createFirstWeight: (payload: any) =>
+    request<{ message: string; ticket: any }>('/weighbridge/first-weight', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  completeSecondWeight: (id: number, payload: { weight_kg: number; remarks?: string }) =>
+    request<{ message: string; ticket: any }>(`/weighbridge/${id}/second-weight`, {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    }),
+
+  getWeighbridgeTicket: (id: number) =>
+    request<{ ticket: any }>(`/weighbridge/${id}`),
+
+  // Paddy Purchase
+  getPurchases: (params?: { search?: string; payment_status?: string; supplier_id?: number }) => {
+    const q = new URLSearchParams();
+    if (params?.search) q.append('search', params.search);
+    if (params?.payment_status) q.append('payment_status', params.payment_status);
+    if (params?.supplier_id) q.append('supplier_id', String(params.supplier_id));
+    const qs = q.toString() ? `?${q.toString()}` : '';
+    return request<{ purchases: any[]; summary: any }>(`/paddy-purchase${qs}`);
+  },
+
+  createPurchase: (payload: any) =>
+    request<{ message: string; purchase: any; lotNumber: string }>('/paddy-purchase', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  getPurchase: (id: number) =>
+    request<{ purchase: any }>(`/paddy-purchase/${id}`)
 };

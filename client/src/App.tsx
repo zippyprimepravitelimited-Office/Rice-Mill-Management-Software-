@@ -6,6 +6,10 @@ import { Header } from './components/Header';
 import { ModuleLauncher } from './components/ModuleLauncher';
 import { ExecutiveDashboard } from './components/ExecutiveDashboard';
 import { ModulePlaceholderModal } from './components/ModulePlaceholderModal';
+import { FarmersSuppliersModule } from './components/modules/FarmersSuppliersModule';
+import { CustomersModule } from './components/modules/CustomersModule';
+import { WeighbridgeModule } from './components/modules/WeighbridgeModule';
+import { PaddyPurchaseModule } from './components/modules/PaddyPurchaseModule';
 import { api, getAuthToken, removeAuthToken } from './services/api';
 import { User, Company, ModuleItem } from './types';
 import { Loader2 } from 'lucide-react';
@@ -15,7 +19,7 @@ export function App() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [currentCompany, setCurrentCompany] = useState<Company | null>(null);
   const [modules, setModules] = useState<ModuleItem[]>([]);
-  const [activeView, setActiveView] = useState<'launcher' | 'dashboard'>('launcher');
+  const [activeView, setActiveView] = useState<string>('launcher');
   const [selectedModule, setSelectedModule] = useState<ModuleItem | null>(null);
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
   const [initializing, setInitializing] = useState(true);
@@ -59,6 +63,22 @@ export function App() {
     }
     setCurrentScreen('authenticated');
     setIsOnboardingOpen(false);
+  };
+
+  const handleSelectModule = (mod: ModuleItem) => {
+    if (mod.id === 'dashboard') {
+      setActiveView('dashboard');
+    } else if (mod.id === 'farmers-suppliers') {
+      setActiveView('farmers-suppliers');
+    } else if (mod.id === 'customers') {
+      setActiveView('customers');
+    } else if (mod.id === 'weighbridge') {
+      setActiveView('weighbridge');
+    } else if (mod.id === 'paddy-purchase') {
+      setActiveView('paddy-purchase');
+    } else {
+      setSelectedModule(mod);
+    }
   };
 
   const handleLogout = async () => {
@@ -115,17 +135,41 @@ export function App() {
           />
 
           <main className="flex-1 w-full relative z-10 pb-16">
-            {activeView === 'launcher' ? (
+            {activeView === 'launcher' && (
               <ModuleLauncher
                 modules={modules}
-                onSelectModule={(mod) => setSelectedModule(mod)}
+                onSelectModule={handleSelectModule}
                 onOpenDashboard={() => setActiveView('dashboard')}
               />
-            ) : (
+            )}
+            {activeView === 'dashboard' && (
               <ExecutiveDashboard
                 onBackToGrid={() => setActiveView('launcher')}
-                onLaunchModule={(name) => console.log('Launch module', name)}
+                onLaunchModule={(name) => {
+                  const found = modules.find(
+                    (m) =>
+                      m.title.toLowerCase().includes(name.toLowerCase()) ||
+                      m.id.toLowerCase().includes(name.toLowerCase())
+                  );
+                  if (found) {
+                    handleSelectModule(found);
+                  } else {
+                    setActiveView('launcher');
+                  }
+                }}
               />
+            )}
+            {activeView === 'farmers-suppliers' && (
+              <FarmersSuppliersModule onBack={() => setActiveView('launcher')} />
+            )}
+            {activeView === 'customers' && (
+              <CustomersModule onBack={() => setActiveView('launcher')} />
+            )}
+            {activeView === 'weighbridge' && (
+              <WeighbridgeModule onBack={() => setActiveView('launcher')} />
+            )}
+            {activeView === 'paddy-purchase' && (
+              <PaddyPurchaseModule onBack={() => setActiveView('launcher')} />
             )}
           </main>
         </>

@@ -18,42 +18,42 @@ export const MODULES_METADATA = [
   {
     id: 'farmers-suppliers',
     title: 'Farmers & Suppliers',
-    status: 'PLANNED',
+    status: 'ACTIVE',
     category: 'PROCUREMENT',
     description: 'Farmer profiles, commission agents, village data, bank accounts, and outstanding ledgers.',
     icon: 'Users',
     route: '/farmers-suppliers',
-    phase: 'Phase 3 (Planned)'
+    phase: 'Phase 3 (Active)'
   },
   {
     id: 'customers',
     title: 'Customers',
-    status: 'PLANNED',
+    status: 'ACTIVE',
     category: 'SALES',
     description: 'Wholesale buyers, retail networks, custom milling parties, GSTIN profiles, and credit limits.',
     icon: 'Building2',
     route: '/customers',
-    phase: 'Phase 3 (Planned)'
+    phase: 'Phase 3 (Active)'
   },
   {
     id: 'paddy-purchase',
     title: 'Paddy Purchase',
-    status: 'PLANNED',
+    status: 'ACTIVE',
     category: 'PROCUREMENT',
     description: 'Own paddy procurement, configurable moisture cuts, bag counts, pricing, and purchase slips.',
     icon: 'Wheat',
     route: '/paddy-purchase',
-    phase: 'Phase 3 (Planned)'
+    phase: 'Phase 3 (Active)'
   },
   {
     id: 'weighbridge',
     title: 'Weighbridge',
-    status: 'PLANNED',
+    status: 'ACTIVE',
     category: 'LOGISTICS',
     description: 'Inward & Outward weighment ticketing, gross/tare net weight computation, and vehicle logs.',
     icon: 'Scale',
     route: '/weighbridge',
-    phase: 'Phase 3 (Planned)'
+    phase: 'Phase 3 (Active)'
   },
   {
     id: 'quality-control',

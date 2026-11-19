@@ -5,28 +5,70 @@ import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const clientDir = path.resolve(__dirname, 'client');
 
-console.log('--- Starting Rice Mill Software Build ---');
+console.log('=======================================================');
+console.log('--- Starting Rice Mill Software Cloud Build ---');
+console.log('=======================================================');
 
-// 1. Build Client
-console.log('Building React Frontend...');
+// 1. Ensure client dependencies are installed if missing
+const clientNodeModules = path.join(clientDir, 'node_modules');
+if (!fs.existsSync(clientNodeModules)) {
+  console.log('1. Installing client dependencies in ./client ...');
+  try {
+    execSync('npm install --include=dev', {
+      cwd: clientDir,
+      stdio: 'inherit'
+    });
+  } catch (err) {
+    console.warn('Warning during client npm install:', err.message);
+  }
+} else {
+  console.log('1. client/node_modules already present, skipping redundant npm install.');
+}
+
+// 2. Build React Frontend using Vite
+console.log('2. Building React Frontend with Vite...');
 execSync('npm run build', {
-  cwd: path.resolve(__dirname, 'client'),
+  cwd: clientDir,
   stdio: 'inherit'
 });
 
-// 2. Mirror client/dist to dist and build in root for any cloud host preset
-const clientDist = path.resolve(__dirname, 'client/dist');
+// 3. Mirror compiled assets to multiple locations for cloud hosting compatibility
+const clientDist = path.resolve(clientDir, 'dist');
 const rootDist = path.resolve(__dirname, 'dist');
 const rootBuild = path.resolve(__dirname, 'build');
 
 if (fs.existsSync(clientDist)) {
-  console.log('Copying distribution assets to ./dist and ./build ...');
+  console.log('3. Preparing cloud deployment output directories...');
+
+  // Copy to ./dist
   fs.cpSync(clientDist, rootDist, { recursive: true });
+
+  // Copy to ./build (for Create React App presets)
   fs.cpSync(clientDist, rootBuild, { recursive: true });
-  console.log('✓ Successfully created ./dist and ./build output directories');
+
+  // Copy index.html and assets directly to root ./ (for Hostinger Output directory: ./)
+  fs.copyFileSync(
+    path.join(clientDist, 'index.html'),
+    path.join(__dirname, 'index.html')
+  );
+
+  const clientAssetsDir = path.join(clientDist, 'assets');
+  const rootAssetsDir = path.join(__dirname, 'assets');
+  if (fs.existsSync(clientAssetsDir)) {
+    fs.cpSync(clientAssetsDir, rootAssetsDir, { recursive: true });
+  }
+
+  console.log('✓ Successfully populated:');
+  console.log('  - ./dist (Vite preset standard)');
+  console.log('  - ./build (CRA preset standard)');
+  console.log('  - ./ (Hostinger root output directory)');
 } else {
-  console.error('Warning: client/dist was not found!');
+  console.error('ERROR: client/dist was not generated!');
+  process.exit(1);
 }
 
-console.log('--- Build Finished Successfully ---');
+console.log('=======================================================');
+console.log('✓ Rice Mill Software Build Completed Successfully!');
+console.log('=======================================================');

@@ -11,6 +11,11 @@ import authRoutes from './routes/auth.routes.js';
 import onboardingRoutes from './routes/onboarding.routes.js';
 import dashboardRoutes from './routes/dashboard.routes.js';
 import modulesRoutes from './routes/modules.routes.js';
+import mastersRoutes from './routes/masters.routes.js';
+import farmersRoutes from './routes/farmers.routes.js';
+import customersRoutes from './routes/customers.routes.js';
+import weighbridgeRoutes from './routes/weighbridge.routes.js';
+import purchasesRoutes from './routes/purchases.routes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -35,6 +40,11 @@ app.use('/api/auth', authRoutes);
 app.use('/api/companies', onboardingRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/modules', modulesRoutes);
+app.use('/api/masters', mastersRoutes);
+app.use('/api/farmers-suppliers', farmersRoutes);
+app.use('/api/customers', customersRoutes);
+app.use('/api/weighbridge', weighbridgeRoutes);
+app.use('/api/paddy-purchase', purchasesRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

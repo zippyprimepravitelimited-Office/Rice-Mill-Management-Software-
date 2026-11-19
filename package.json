@@ -4,12 +4,21 @@
   "description": "Universal Commercial Multi-Tenant Rice Mill Enterprise Platform (MVP 1.0)",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
+    "postinstall": "npm --prefix client install",
     "build": "node build.js",
     "start": "node server/src/server.js",
     "server": "node server/src/server.js",
     "client": "npm --prefix client dev",
     "test": "node server/src/test/run_tests.js"
+  },
+  "dependencies": {
+    "typescript": "^5.4.5",
+    "vite": "^5.3.1"
   },
   "engines": {
     "node": ">=20.0.0"

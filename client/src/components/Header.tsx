@@ -5,8 +5,8 @@ import { User, Company } from '../types';
 interface HeaderProps {
   user: User;
   company: Company;
-  activeView: 'launcher' | 'dashboard';
-  onToggleView: (view: 'launcher' | 'dashboard') => void;
+  activeView: string;
+  onToggleView: (view: any) => void;
   onLogout: () => void;
 }
 
