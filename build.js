@@ -48,16 +48,16 @@ if (fs.existsSync(clientDist)) {
   // Copy to ./build (for Create React App presets)
   fs.cpSync(clientDist, rootBuild, { recursive: true });
 
-  // Copy index.html and assets directly to root ./ (for Hostinger Output directory: ./)
-  fs.copyFileSync(
-    path.join(clientDist, 'index.html'),
-    path.join(__dirname, 'index.html')
-  );
-
-  const clientAssetsDir = path.join(clientDist, 'assets');
-  const rootAssetsDir = path.join(__dirname, 'assets');
-  if (fs.existsSync(clientAssetsDir)) {
-    fs.cpSync(clientAssetsDir, rootAssetsDir, { recursive: true });
+  // Copy all assets, index.html, splash-bg.jpg directly to root ./ (for Hostinger Output directory: ./)
+  const distFiles = fs.readdirSync(clientDist);
+  for (const file of distFiles) {
+    const srcPath = path.join(clientDist, file);
+    const destPath = path.join(__dirname, file);
+    if (fs.statSync(srcPath).isDirectory()) {
+      fs.cpSync(srcPath, destPath, { recursive: true });
+    } else {
+      fs.copyFileSync(srcPath, destPath);
+    }
   }
 
   console.log('✓ Successfully populated:');

@@ -12,6 +12,7 @@ build/
 out/
 /assets/
 /index.html
+/splash-bg.jpg
 
 # Database files
 server/data/*.db
