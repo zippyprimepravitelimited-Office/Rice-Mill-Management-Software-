@@ -21,6 +21,8 @@ router.post('/onboard', (req, res) => {
     state,
     district,
     gstin,
+    fssaiNumber,
+    licenseNumber,
     businessType = 'OWN_AND_CUSTOM',
     initialGodowns = ['Main Godown 1 (Paddy)', 'Rice Godown 2 (Finished Goods)', 'By-Products Yard']
   } = req.body;
@@ -78,6 +80,8 @@ router.post('/onboard', (req, res) => {
       district?.trim() || 'General',
       gstin?.trim() || null,
       JSON.stringify({
+        fssai_number: fssaiNumber?.trim() || null,
+        license_number: licenseNumber?.trim() || null,
         base_moisture_pct: 14.0,
         moisture_deduction_factor: 1.0,
         default_bag_weight_kg: 50.0,

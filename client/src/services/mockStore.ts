@@ -25,7 +25,9 @@ const DEFAULT_COMPANY: Company = {
   address: 'Main Industrial Area, Mill Bypass Road',
   state: 'Telangana',
   district: 'Karimnagar',
-  gstin: '36AABCU9603R1ZM'
+  gstin: '36AABCU9603R1ZM',
+  fssaiNumber: '13622011000845',
+  licenseNumber: 'TS-KRN-RML-2022/41'
 };
 
 // Default seed users
@@ -174,18 +176,24 @@ export class MockEnterpriseStore {
     const newCompanyId = companies.length + 1;
     const newUserId = users.length + 1;
 
+    const generatedCode = (payload.companyCode && payload.companyCode.trim())
+      ? payload.companyCode.trim().toUpperCase()
+      : payload.companyName.replace(/[^a-zA-Z]/g, '').substring(0, 4).toUpperCase() + String(newCompanyId).padStart(2, '0');
+
     const newCompany: Company = {
       id: newCompanyId,
-      code: payload.companyCode.toUpperCase(),
+      code: generatedCode,
       name: payload.companyName,
       businessType: payload.businessType || 'OWN_AND_CUSTOM',
       ownerName: payload.ownerName,
       phone: payload.phone,
       email: payload.email,
       address: payload.address,
-      state: payload.state,
+      state: payload.state || 'Telangana',
       district: payload.district,
-      gstin: payload.gstin
+      gstin: payload.gstin,
+      fssaiNumber: payload.fssaiNumber || payload.fssai_number,
+      licenseNumber: payload.licenseNumber || payload.license_number
     };
 
     const newUser = {

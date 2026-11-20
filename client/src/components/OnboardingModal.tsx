@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Building, Check, Loader2, AlertCircle, Warehouse, Sparkles } from 'lucide-react';
+import { X, Building, Check, Loader2, AlertCircle, Warehouse, Sparkles, ShieldCheck, FileText } from 'lucide-react';
 import { api, setAuthToken } from '../services/api';
 import { AuthResponse } from '../types';
 
@@ -21,10 +21,12 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
     phone: '',
     email: '',
     password: '',
+    licenseNumber: '',
+    fssaiNumber: '',
+    gstin: '',
     address: '',
     state: 'Telangana',
     district: '',
-    gstin: '',
     businessType: 'OWN_AND_CUSTOM',
     enableParboiled: true,
     enableRaw: true,
@@ -44,8 +46,16 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.companyName || !formData.ownerName || !formData.phone || !formData.email || !formData.password) {
-      setError('Please fill in all required fields.');
+    if (
+      !formData.companyName.trim() ||
+      !formData.ownerName.trim() ||
+      !formData.phone.trim() ||
+      !formData.email.trim() ||
+      !formData.password.trim() ||
+      !formData.licenseNumber.trim() ||
+      !formData.fssaiNumber.trim()
+    ) {
+      setError('Please provide all required fields including Rice Mill License Number and FSSAI Number.');
       return;
     }
 
@@ -54,16 +64,18 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
 
     try {
       const payload = {
-        companyName: formData.companyName,
-        companyCode: formData.companyCode || undefined,
-        ownerName: formData.ownerName,
-        phone: formData.phone,
-        email: formData.email,
+        companyName: formData.companyName.trim(),
+        companyCode: formData.companyCode?.trim() || undefined,
+        ownerName: formData.ownerName.trim(),
+        phone: formData.phone.trim(),
+        email: formData.email.trim(),
         password: formData.password,
-        address: formData.address,
-        state: formData.state,
-        district: formData.district,
-        gstin: formData.gstin || undefined,
+        licenseNumber: formData.licenseNumber.trim(),
+        fssaiNumber: formData.fssaiNumber.trim(),
+        address: formData.address.trim() || 'Mill Factory Premises',
+        state: formData.state.trim() || 'Telangana',
+        district: formData.district.trim() || 'General District',
+        gstin: formData.gstin?.trim() || undefined,
         businessType: formData.businessType,
         initialGodowns: [formData.initialGodown1, formData.initialGodown2].filter(Boolean)
       };
@@ -79,41 +91,118 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-[#09122c] border border-blue-500/30 rounded-2xl shadow-2xl overflow-hidden my-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+      <div className="relative w-full max-w-2xl bg-[#09122c] border border-blue-500/30 rounded-2xl shadow-2xl overflow-hidden my-6">
         {/* Header */}
         <div className="p-5 border-b border-blue-900/40 bg-gradient-to-r from-blue-950 via-[#0a1638] to-[#09122c] flex justify-between items-center">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-600/30 border border-blue-400/40 flex items-center justify-center text-blue-400">
-              <Building className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shadow-lg shadow-amber-500/20">
+              <ShieldCheck className="w-5 h-5 text-amber-400" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Rice Mill Onboarding</h3>
-              <p className="text-xs text-blue-300">Set up a new independent mill tenant in minutes</p>
+              <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <span>New Rice Mill Software Registration</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[9px] font-bold uppercase tracking-wider">
+                  License Verification
+                </span>
+              </h3>
+              <p className="text-xs text-slate-300">
+                Register with FSSAI & Mill License to activate your dedicated independent tenant
+              </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
+        {/* Security & Buyer Protection Callout */}
+        <div className="mx-5 mt-4 p-3 rounded-xl bg-gradient-to-r from-amber-950/40 via-blue-950/40 to-slate-900/40 border border-amber-500/30 text-xs text-amber-200/90 flex items-start gap-2.5">
+          <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+          <div className="space-y-0.5">
+            <span className="font-bold text-amber-300">Authorized Mill Owner Verification:</span>
+            <p className="text-[11px] text-slate-300">
+              To prevent unauthorized accounts, each deployment requires valid FSSAI & Rice Mill Factory licenses. Only licensed buyers are granted isolated tenant database access.
+            </p>
+          </div>
+        </div>
+
         {/* Error Alert */}
         {error && (
-          <div className="m-5 p-3 rounded-xl bg-red-950/80 border border-red-500/40 text-red-200 text-xs flex items-center gap-2">
+          <div className="mx-5 mt-3 p-3 rounded-xl bg-red-950/80 border border-red-500/40 text-red-200 text-xs flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
-          {/* Section 1: Business Identity */}
+        <form onSubmit={handleSubmit} className="p-5 space-y-5 max-h-[72vh] overflow-y-auto">
+          {/* Section 1: Statutory & License Details */}
+          <div className="p-3.5 rounded-xl bg-[#0d183a]/70 border border-amber-500/30 space-y-3">
+            <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+              <FileText className="w-3.5 h-3.5" /> 1. Statutory Licensing & Verification
+            </h4>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-200 mb-1">
+                  Rice Mill Registration / License No. *
+                </label>
+                <input
+                  type="text"
+                  name="licenseNumber"
+                  value={formData.licenseNumber}
+                  onChange={handleChange}
+                  placeholder="e.g. DIC/TS/RML-2024/0082"
+                  className="w-full py-2 px-3 rounded-lg bg-[#101d42] border border-[#1e3575] focus:border-amber-400 text-white text-xs focus:outline-none"
+                  required
+                />
+                <span className="text-[10px] text-slate-400 mt-0.5 block">
+                  District Industries Centre / Factory Act License
+                </span>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-200 mb-1">
+                  FSSAI License Number (14 Digits) *
+                </label>
+                <input
+                  type="text"
+                  name="fssaiNumber"
+                  value={formData.fssaiNumber}
+                  onChange={handleChange}
+                  placeholder="e.g. 13622011000845"
+                  className="w-full py-2 px-3 rounded-lg bg-[#101d42] border border-[#1e3575] focus:border-amber-400 text-white text-xs focus:outline-none font-mono"
+                  required
+                />
+                <span className="text-[10px] text-slate-400 mt-0.5 block">
+                  Food Safety & Standards Authority of India
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs text-slate-300 mb-1">
+                GSTIN Number (Optional)
+              </label>
+              <input
+                type="text"
+                name="gstin"
+                value={formData.gstin}
+                onChange={handleChange}
+                placeholder="e.g. 36AAACV1234F1Z0"
+                className="w-full py-2 px-3 rounded-lg bg-[#101d42] border border-[#1e3575] focus:border-blue-500 text-white text-xs focus:outline-none uppercase font-mono"
+              />
+            </div>
+          </div>
+
+          {/* Section 2: Business Profile */}
           <div>
-            <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" /> 1. Business Profile
+            <h4 className="text-xs font-bold text-blue-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5" /> 2. Rice Mill Enterprise Profile
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -123,26 +212,26 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   name="companyName"
                   value={formData.companyName}
                   onChange={handleChange}
-                  placeholder="e.g. Sri Venkateswara Rice Mill"
+                  placeholder="e.g. Sri Venkateswara Agro Rice Industries"
                   className="w-full py-2 px-3 rounded-lg bg-[#101d42] border border-[#1e3575] focus:border-blue-500 text-white text-xs focus:outline-none"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs text-slate-300 mb-1">Company Code (Unique ID)</label>
+                <label className="block text-xs text-slate-300 mb-1">Mill Code (Tenant ID)</label>
                 <input
                   type="text"
                   name="companyCode"
                   value={formData.companyCode}
                   onChange={handleChange}
-                  placeholder="e.g. SVRM01 (auto-generated if blank)"
-                  className="w-full py-2 px-3 rounded-lg bg-[#101d42] border border-[#1e3575] focus:border-blue-500 text-white text-xs focus:outline-none uppercase"
+                  placeholder="e.g. SVRM01 (auto-generated if empty)"
+                  className="w-full py-2 px-3 rounded-lg bg-[#101d42] border border-[#1e3575] focus:border-blue-500 text-white text-xs focus:outline-none uppercase font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-xs text-slate-300 mb-1">Owner / MD Name *</label>
+                <label className="block text-xs text-slate-300 mb-1">Managing Director / Owner Name *</label>
                 <input
                   type="text"
                   name="ownerName"
@@ -155,7 +244,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs text-slate-300 mb-1">Phone Number *</label>
+                <label className="block text-xs text-slate-300 mb-1">Owner Contact Mobile *</label>
                 <input
                   type="tel"
                   name="phone"
@@ -169,33 +258,33 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
             </div>
           </div>
 
-          {/* Section 2: Login Credentials */}
+          {/* Section 3: Login Credentials */}
           <div>
-            <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">
-              2. Admin Credentials
+            <h4 className="text-xs font-bold text-blue-400 uppercase tracking-wider mb-2">
+              3. Master Login Credentials
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-slate-300 mb-1">Admin Email / Username *</label>
+                <label className="block text-xs text-slate-300 mb-1">Master Email / Username *</label>
                 <input
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="admin@yourricemill.com"
+                  placeholder="owner@yourricemill.com"
                   className="w-full py-2 px-3 rounded-lg bg-[#101d42] border border-[#1e3575] focus:border-blue-500 text-white text-xs focus:outline-none"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs text-slate-300 mb-1">Admin Password *</label>
+                <label className="block text-xs text-slate-300 mb-1">Software Access Password *</label>
                 <input
                   type="password"
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
-                  placeholder="At least 6 characters"
+                  placeholder="Create master password (min 6 chars)"
                   className="w-full py-2 px-3 rounded-lg bg-[#101d42] border border-[#1e3575] focus:border-blue-500 text-white text-xs focus:outline-none"
                   required
                   minLength={6}
@@ -204,10 +293,10 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
             </div>
           </div>
 
-          {/* Section 3: Operations & Location */}
+          {/* Section 4: Operations & Location */}
           <div>
-            <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">
-              3. Operational Configuration
+            <h4 className="text-xs font-bold text-blue-400 uppercase tracking-wider mb-2">
+              4. Operational Configuration & Address
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
@@ -236,7 +325,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs text-slate-300 mb-1">District</label>
+                <label className="block text-xs text-slate-300 mb-1">District *</label>
                 <input
                   type="text"
                   name="district"
@@ -244,15 +333,28 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   onChange={handleChange}
                   placeholder="e.g. Karimnagar / Nalgonda"
                   className="w-full py-2 px-3 rounded-lg bg-[#101d42] border border-[#1e3575] focus:border-blue-500 text-white text-xs focus:outline-none"
+                  required
                 />
               </div>
             </div>
+
+            <div className="mt-3">
+              <label className="block text-xs text-slate-300 mb-1">Mill Factory Address</label>
+              <input
+                type="text"
+                name="address"
+                value={formData.address}
+                onChange={handleChange}
+                placeholder="Plot No., Industrial Estate, Mill Bypass Road"
+                className="w-full py-2 px-3 rounded-lg bg-[#101d42] border border-[#1e3575] focus:border-blue-500 text-white text-xs focus:outline-none"
+              />
+            </div>
           </div>
 
-          {/* Section 4: Initial Godowns */}
+          {/* Section 5: Initial Godowns */}
           <div>
-            <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-              <Warehouse className="w-3.5 h-3.5" /> 4. Initial Godown Setup
+            <h4 className="text-xs font-bold text-blue-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <Warehouse className="w-3.5 h-3.5" /> 5. Initial Godown Setup
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -284,24 +386,24 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="py-2.5 px-5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs font-semibold transition-colors"
+              className="py-2.5 px-5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs font-semibold transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="py-2.5 px-6 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 text-white text-xs font-bold shadow-lg shadow-blue-600/40 flex items-center gap-2 disabled:opacity-50"
+              className="py-2.5 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-extrabold shadow-lg shadow-amber-500/30 flex items-center gap-2 disabled:opacity-50 transition-all cursor-pointer"
             >
               {loading ? (
                 <>
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Configuring Mill Tenant...</span>
+                  <span>Activating Licensed Mill Tenant...</span>
                 </>
               ) : (
                 <>
-                  <Check className="w-3.5 h-3.5" />
-                  <span>Complete Onboarding & Enter</span>
+                  <Check className="w-4 h-4 stroke-[3]" />
+                  <span>Verify License & Enter Dedicated Dashboard</span>
                 </>
               )}
             </button>

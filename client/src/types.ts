@@ -21,6 +21,8 @@ export interface Company {
   state?: string;
   district?: string;
   gstin?: string;
+  fssaiNumber?: string;
+  licenseNumber?: string;
   logoUrl?: string;
   settings?: Record<string, any>;
 }
