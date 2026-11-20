@@ -13,6 +13,7 @@ out/
 /assets/
 /index.html
 /splash-bg.jpg
+/landing-page.jpg
 
 # Database files
 server/data/*.db
