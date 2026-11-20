@@ -81,14 +81,14 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-sm sm:text-base font-black tracking-wide text-white uppercase">
-                SRI THIRUMALA AGRO INDUSTRIES
+                RICE MILL MANAGEMENT SOFTWARE
               </h1>
               <span className="hidden md:inline-block px-2 py-0.5 text-[9px] font-bold tracking-wider text-amber-300 bg-amber-500/15 rounded-full border border-amber-500/30">
                 ENTERPRISE ERP
               </span>
             </div>
             <p className="text-[11px] text-slate-300 hidden sm:block">
-              Commercial Rice Mill Automation & Cloud Milling Operating System
+              Integrated Commercial Rice Mill Automation & Cloud Platform
             </p>
           </div>
         </div>
@@ -230,7 +230,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           <div className="relative z-20 pt-5 px-5 flex items-center justify-between">
             <span className="px-2.5 py-1 rounded-full bg-black/60 border border-amber-500/40 backdrop-blur-md text-[10px] font-bold text-amber-400 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              STA MILL ACTIVE
+              MILL SYSTEM ACTIVE
             </span>
             <span className="text-[10px] font-mono text-slate-300 bg-black/50 px-2 py-0.5 rounded backdrop-blur-sm">
               Milling Flow A+
