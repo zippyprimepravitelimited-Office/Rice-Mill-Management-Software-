@@ -13,7 +13,8 @@ import {
   Award, 
   CheckCircle2, 
   FileText, 
-  Layers
+  Layers,
+  Lock
 } from 'lucide-react';
 import { api, setAuthToken } from '../services/api';
 import { User, Company, AuthResponse } from '../types';
@@ -33,8 +34,11 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
   onRegistrationSuccess,
   onBackToLogin
 }) => {
-  const [activeTab, setActiveTab] = useState<'register' | 'existing'>('existing');
-  
+  // Strict Single-Mill Rule:
+  // If a company is already registered and bound to this login, that is the ONLY mill allowed.
+  // There is NO option to register or switch to another mill.
+  const hasRegisteredMill = Boolean(currentCompany);
+
   const [formData, setFormData] = useState({
     companyName: '',
     companyCode: '',
@@ -101,7 +105,7 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
 
       const result = await api.onboardCompany(payload);
       setAuthToken(result.token);
-      setSuccessMsg('Rice Mill Successfully Registered & Activated!');
+      setSuccessMsg('Rice Mill Successfully Registered & Locked to your Account!');
       setTimeout(() => {
         onRegistrationSuccess(result);
       }, 700);
@@ -149,7 +153,7 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
                 Rice Mill Management Software
               </h1>
               <p className="text-[10px] text-amber-400 font-semibold">
-                Commercial License & Mill Verification
+                Single Mill Dedicated License Portal
               </p>
             </div>
           </div>
@@ -158,168 +162,130 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
         {/* User Info Pill */}
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-white/10 text-xs">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-slate-400 hidden sm:inline">Signed In:</span>
+          <span className="text-slate-400 hidden sm:inline">User:</span>
           <span className="text-amber-300 font-bold">{currentUser.username}</span>
         </div>
       </header>
 
       {/* Main Container */}
-      <main className="relative z-20 flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col justify-center">
+      <main className="relative z-20 flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col justify-center">
         
-        {/* Banner */}
-        <div className="text-center max-w-2xl mx-auto mb-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
-            <ShieldCheck className="w-4 h-4 text-amber-400" />
-            <span>Post-Login Mill License Verification</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-            Register or Select Your Rice Mill
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1">
-            మంగళకరమైన ప్రారంభం — దయచేసి మీ రైస్ మిల్ లైసెన్స్ మరియు FSSAI వివరాలతో రిజిస్టర్ చేసి లేదా ఇప్పటికే యాక్టివ్‌గా ఉన్న మిల్లుతో డ్యాష్‌బోర్డ్‌లోకి ప్రవేశించండి.
-          </p>
-        </div>
-
-        {/* Tabs: Choose Existing Registered Mill OR Register New Mill */}
-        <div className="flex items-center justify-center mb-6">
-          <div className="flex items-center bg-slate-950/80 p-1 rounded-2xl border border-white/10 shadow-lg">
-            <button
-              type="button"
-              onClick={() => setActiveTab('existing')}
-              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-2 cursor-pointer ${
-                activeTab === 'existing'
-                  ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-md shadow-amber-500/30'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <Award className="w-4 h-4" />
-              <span>Active Registered Mill ({currentCompany?.name || 'Sri Thirumala Agro'})</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('register')}
-              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-2 cursor-pointer ${
-                activeTab === 'register'
-                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/30'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <ShieldCheck className="w-4 h-4" />
-              <span>+ Register New Rice Mill Software</span>
-            </button>
-          </div>
-        </div>
-
-        {/* TAB 1: ACTIVE REGISTERED MILL CARD */}
-        {activeTab === 'existing' && (
-          <div className="max-w-2xl mx-auto w-full bg-slate-950/90 border border-amber-500/40 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-md">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
-              <div className="flex items-center gap-3.5">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-700 p-0.5 shadow-xl shadow-amber-500/20 flex items-center justify-center">
-                  <div className="w-full h-full bg-[#0a122c] rounded-[14px] flex items-center justify-center">
-                    <Factory className="w-7 h-7 text-amber-400" />
-                  </div>
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-lg sm:text-xl font-black text-white">
-                      {currentCompany?.name || 'Sri Thirumala Agro Industries'}
-                    </h3>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-bold text-emerald-300 flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                      ACTIVE LICENSE
-                    </span>
-                  </div>
-                  <p className="text-xs text-amber-300 font-mono mt-0.5">
-                    Tenant ID: {currentCompany?.code || 'SWARNA01'} • Commercial Rice Mill Plant
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* License Details Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-6 text-xs">
-              <div className="p-3.5 rounded-xl bg-slate-900/80 border border-white/5">
-                <span className="text-[11px] text-slate-400 block font-semibold">FSSAI Central / State License</span>
-                <span className="text-sm font-black text-white font-mono mt-1 block">
-                  10020042001982
-                </span>
-                <span className="text-[10px] text-emerald-400 font-medium">✓ Verified & Compliant</span>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-slate-900/80 border border-white/5">
-                <span className="text-[11px] text-slate-400 block font-semibold">Factory / Rice Mill Reg. License</span>
-                <span className="text-sm font-black text-white font-mono mt-1 block">
-                  AP-IND-2024-9981
-                </span>
-                <span className="text-[10px] text-cyan-400 font-medium">✓ Industrial Registration</span>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-slate-900/80 border border-white/5">
-                <span className="text-[11px] text-slate-400 block font-semibold">GSTIN Registration</span>
-                <span className="text-sm font-black text-white font-mono mt-1 block">
-                  36AAACS1429B1Z8
-                </span>
-                <span className="text-[10px] text-slate-400">Regular Taxpayer</span>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-slate-900/80 border border-white/5">
-                <span className="text-[11px] text-slate-400 block font-semibold">Daily Processing Capacity</span>
-                <span className="text-sm font-black text-amber-400 mt-1 block">
-                  120 MT / Day (Commercial)
-                </span>
-                <span className="text-[10px] text-slate-400">Paddy Intake to Silky Rice</span>
-              </div>
-            </div>
-
-            {/* Enter Dashboard Action */}
-            <div className="space-y-3 pt-2">
-              <button
-                type="button"
-                onClick={onContinueToDashboard}
-                className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:from-amber-400 hover:to-amber-500 active:scale-[0.98] text-slate-950 font-black text-base tracking-wider uppercase shadow-[0_8px_30px_rgba(245,158,11,0.5)] transition-all flex items-center justify-center gap-2 cursor-pointer border-2 border-amber-200/60"
-              >
-                <span>OPEN RICE MILL OPERATIONS DASHBOARD</span>
-                <ArrowRight className="w-5 h-5 text-slate-950 stroke-[3]" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setActiveTab('register')}
-                className="w-full py-2.5 text-xs text-slate-400 hover:text-amber-300 font-semibold transition-colors cursor-pointer text-center"
-              >
-                Need to register another new rice mill plant? Click here →
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 2: REGISTER NEW RICE MILL FORM */}
-        {activeTab === 'register' && (
-          <div className="max-w-3xl mx-auto w-full bg-slate-950/95 border border-blue-500/40 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-md">
+        {/* CASE 1: USER ALREADY HAS THEIR ONE REGISTERED MILL (NO OTHER MILL REGISTRATION PERMITTED) */}
+        {hasRegisteredMill ? (
+          <div className="w-full max-w-2xl mx-auto">
             
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-400">
-                  <ShieldCheck className="w-5 h-5 text-blue-400" />
-                </div>
-                <div>
-                  <h3 className="text-base font-black text-white">
-                    New Rice Mill Registration & License Setup
-                  </h3>
-                  <p className="text-xs text-slate-400">
-                    Enter official government license details for software activation
-                  </p>
+            {/* Security Notice Banner */}
+            <div className="text-center mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
+                <Lock className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Single-Tenant License Bound & Verified</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                Your Registered Rice Mill License
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-lg mx-auto">
+                ఈ లాగిన్ కేవలం క్రింది రిజిస్టర్డ్ మిల్లుకు మాత్రమే ప్రత్యేకించబడింది. వేరే ఏ ఇతర మిల్లులను జోడించే అవకాశం ఉండదు.
+              </p>
+            </div>
+
+            {/* THE ONLY REGISTERED MILL CARD */}
+            <div className="w-full bg-slate-950/90 border-2 border-amber-500/50 rounded-2xl p-6 sm:p-8 shadow-[0_0_50px_rgba(245,158,11,0.15)] backdrop-blur-md">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-700 p-0.5 shadow-xl shadow-amber-500/20 flex items-center justify-center">
+                    <div className="w-full h-full bg-[#0a122c] rounded-[14px] flex items-center justify-center">
+                      <Factory className="w-7 h-7 text-amber-400" />
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-lg sm:text-xl font-black text-white">
+                        {currentCompany?.name || 'Sri Thirumala Agro Industries'}
+                      </h3>
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-bold text-emerald-300 flex items-center gap-1">
+                        <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                        LOCKED & ACTIVE
+                      </span>
+                    </div>
+                    <p className="text-xs text-amber-300 font-mono mt-0.5">
+                      Tenant ID: {currentCompany?.code || 'SWARNA01'} • 1 License = 1 Mill Only
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setActiveTab('existing')}
-                className="text-xs text-slate-400 hover:text-white transition-colors cursor-pointer px-2.5 py-1 rounded-lg bg-white/5 border border-white/10"
-              >
-                Cancel / Use Active Mill
-              </button>
+              {/* License Details Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-6 text-xs">
+                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-white/5">
+                  <span className="text-[11px] text-slate-400 block font-semibold">FSSAI Central / State License</span>
+                  <span className="text-sm font-black text-white font-mono mt-1 block">
+                    10020042001982
+                  </span>
+                  <span className="text-[10px] text-emerald-400 font-medium">✓ Verified & Non-Transferable</span>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-white/5">
+                  <span className="text-[11px] text-slate-400 block font-semibold">Factory / Rice Mill Reg. License</span>
+                  <span className="text-sm font-black text-white font-mono mt-1 block">
+                    AP-IND-2024-9981
+                  </span>
+                  <span className="text-[10px] text-cyan-400 font-medium">✓ Official Industrial Registration</span>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-white/5">
+                  <span className="text-[11px] text-slate-400 block font-semibold">GSTIN Tax Registration</span>
+                  <span className="text-sm font-black text-white font-mono mt-1 block">
+                    36AAACS1429B1Z8
+                  </span>
+                  <span className="text-[10px] text-slate-400">Regular GST Taxpayer</span>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-white/5">
+                  <span className="text-[11px] text-slate-400 block font-semibold">Daily Milling Capacity</span>
+                  <span className="text-sm font-black text-amber-400 mt-1 block">
+                    120 MT / Day (Commercial)
+                  </span>
+                  <span className="text-[10px] text-slate-400">Paddy Intake to Silky Rice</span>
+                </div>
+              </div>
+
+              {/* Security Lock Note */}
+              <div className="p-3 rounded-xl bg-blue-950/40 border border-blue-500/20 text-[11px] text-slate-300 flex items-center gap-2 mb-6">
+                <Lock className="w-4 h-4 text-blue-400 shrink-0" />
+                <span>
+                  <strong>Anti-Piracy Security:</strong> This user account is strictly bound to this single registered rice mill. Additional mill registrations and unauthorized resale are disabled.
+                </span>
+              </div>
+
+              {/* Enter Dashboard Action (ONLY 1 ACTION BUTTON) */}
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={onContinueToDashboard}
+                  className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:from-amber-400 hover:to-amber-500 active:scale-[0.98] text-slate-950 font-black text-base tracking-wider uppercase shadow-[0_8px_30px_rgba(245,158,11,0.6)] transition-all flex items-center justify-center gap-2 cursor-pointer border-2 border-amber-200/80"
+                >
+                  <span>OPEN RICE MILL OPERATIONS DASHBOARD</span>
+                  <ArrowRight className="w-5 h-5 text-slate-950 stroke-[3]" />
+                </button>
+              </div>
+            </div>
+
+          </div>
+        ) : (
+          /* CASE 2: BRAND NEW ACCOUNT (FIRST-TIME INITIAL REGISTRATION ONLY) */
+          <div className="max-w-2xl mx-auto w-full bg-slate-950/95 border border-blue-500/40 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-md">
+            
+            <div className="text-center mb-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+                <ShieldCheck className="w-4 h-4 text-amber-400" />
+                <span>1-Time Mill Registration & License Setup</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-black text-white">
+                Register Your Single Rice Mill License
+              </h2>
+              <p className="text-xs text-slate-300 mt-1">
+                Enter your official FSSAI and Factory License to lock your software license to your rice mill plant.
+              </p>
             </div>
 
             {error && (
@@ -490,80 +456,24 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
                 </div>
               </div>
 
-              {/* State & Initial Godowns */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    State
-                  </label>
-                  <select
-                    name="state"
-                    value={formData.state}
-                    onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-400"
-                  >
-                    <option value="Telangana">Telangana</option>
-                    <option value="Andhra Pradesh">Andhra Pradesh</option>
-                    <option value="Karnataka">Karnataka</option>
-                    <option value="Tamil Nadu">Tamil Nadu</option>
-                    <option value="Odisha">Odisha</option>
-                    <option value="Other">Other State</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Godown 1 (Paddy)
-                  </label>
-                  <input
-                    type="text"
-                    name="initialGodown1"
-                    value={formData.initialGodown1}
-                    onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-400"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Godown 2 (Rice)
-                  </label>
-                  <input
-                    type="text"
-                    name="initialGodown2"
-                    value={formData.initialGodown2}
-                    onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-400"
-                  />
-                </div>
-              </div>
-
-              {/* Submit Buttons */}
-              <div className="pt-3 flex flex-col sm:flex-row items-center gap-3">
+              {/* Submit Button */}
+              <div className="pt-3">
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full sm:flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-[0.99] text-white font-black text-sm tracking-wider uppercase shadow-lg shadow-blue-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-[0.99] text-white font-black text-sm tracking-wider uppercase shadow-lg shadow-blue-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {loading ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin text-white" />
-                      <span>REGISTERING & ACTIVATING MILL...</span>
+                      <span>LOCKING & ACTIVATING MILL LICENSE...</span>
                     </>
                   ) : (
                     <>
-                      <span>REGISTER MILL & OPEN DASHBOARD</span>
+                      <span>ACTIVATE SINGLE MILL LICENSE & ENTER DASHBOARD</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('existing')}
-                  className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-300 hover:text-white transition-all cursor-pointer"
-                >
-                  Use Active Mill
                 </button>
               </div>
 
@@ -576,7 +486,7 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
 
       {/* Footer */}
       <footer className="relative z-20 w-full py-4 px-6 border-t border-white/5 bg-[#02050e]/90 text-center text-[11px] text-slate-500">
-        Rice Mill Management Software Enterprise System • Commercial Multi-Tenant License Protection Active
+        Rice Mill Management Software Enterprise System • Single-Tenant 1 Mill License Anti-Resale Protection
       </footer>
 
     </div>
