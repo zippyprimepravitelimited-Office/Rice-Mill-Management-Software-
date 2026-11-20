@@ -328,7 +328,7 @@ export class MockEnterpriseStore {
     const current = this.getCurrentUser();
     return {
       modules,
-      company: current.company.name,
+      company: current.company?.name || '',
       role: current.user.role
     };
   }
