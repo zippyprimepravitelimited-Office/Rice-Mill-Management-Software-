@@ -16,7 +16,6 @@ import {
 
 interface WelcomeScreenProps {
   onGetStarted: () => void;
-  onOpenOnboarding?: () => void;
 }
 
 const MILL_HIGHLIGHTS = [
@@ -47,8 +46,7 @@ const MILL_HIGHLIGHTS = [
 ];
 
 export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ 
-  onGetStarted,
-  onOpenOnboarding
+  onGetStarted
 }) => {
   return (
     <div className="relative min-h-screen w-full flex flex-col justify-between bg-[#02050e] text-slate-100 overflow-x-hidden select-none">
@@ -100,18 +98,6 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             <span className="text-slate-300">Mill Plant:</span>
             <span className="text-emerald-400 font-bold">14 Stages Online</span>
           </div>
-
-          {onOpenOnboarding && (
-            <button
-              onClick={onOpenOnboarding}
-              className="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 hover:text-amber-200 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
-              title="Register New Rice Mill License"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-              <span className="hidden sm:inline">+ Register New Mill</span>
-              <span className="sm:hidden">Register</span>
-            </button>
-          )}
 
           <button
             onClick={onGetStarted}
@@ -207,17 +193,6 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               <span>GET STARTED</span>
               <ArrowRight className="w-5 h-5 text-slate-950 stroke-[3] group-hover:translate-x-1.5 transition-transform" />
             </button>
-
-            {/* REGISTER NEW RICE MILL SOFTWARE LICENSE */}
-            {onOpenOnboarding && (
-              <button
-                onClick={onOpenOnboarding}
-                className="w-full py-3 px-4 rounded-xl bg-slate-950/80 hover:bg-[#0c183a] border border-amber-500/40 text-amber-300 hover:text-amber-200 text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md group"
-              >
-                <ShieldCheck className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
-                <span>+ Register New Rice Mill (FSSAI & License Activation)</span>
-              </button>
-            )}
           </div>
 
         </div>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { WelcomeScreen } from './components/WelcomeScreen';
 import { LoginScreen } from './components/LoginScreen';
+import { PostLoginMillSetup } from './components/PostLoginMillSetup';
 import { OnboardingModal } from './components/OnboardingModal';
 import { Header } from './components/Header';
 import { ModuleLauncher } from './components/ModuleLauncher';
@@ -15,7 +16,7 @@ import { User, Company, ModuleItem } from './types';
 import { Loader2 } from 'lucide-react';
 
 export function App() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'login' | 'authenticated'>('welcome');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'login' | 'mill-setup' | 'authenticated'>('welcome');
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [currentCompany, setCurrentCompany] = useState<Company | null>(null);
   const [modules, setModules] = useState<ModuleItem[]>([]);
@@ -39,7 +40,8 @@ export function App() {
         setCurrentCompany(data.company);
         const modRes = await api.getModules();
         setModules(modRes.modules);
-        setCurrentScreen('authenticated');
+        // Take them to the post-login mill setup / selection screen
+        setCurrentScreen('mill-setup');
       } catch (err) {
         console.warn('Session expired or invalid, returning to welcome screen.');
         removeAuthToken();
@@ -69,6 +71,10 @@ export function App() {
       } else {
         if (activeView !== 'launcher') {
           setActiveView('launcher');
+        } else if (currentScreen === 'authenticated') {
+          setCurrentScreen('mill-setup');
+        } else if (currentScreen === 'mill-setup') {
+          setCurrentScreen('login');
         } else if (currentScreen === 'login') {
           setCurrentScreen('welcome');
         }
@@ -79,7 +85,31 @@ export function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, [selectedModule, isOnboardingOpen, currentScreen, activeView]);
 
+  // When login credentials succeed: Navigate to Post-Login Mill Setup / Registration Gate
   const handleLoginSuccess = async (authData: any) => {
+    setCurrentUser(authData.user);
+    setCurrentCompany(authData.company);
+    try {
+      const modRes = await api.getModules();
+      setModules(modRes.modules);
+    } catch (e) {
+      console.error(e);
+    }
+    // "login page tharuvatha rigister mill option pettali"
+    setCurrentScreen('mill-setup');
+    setIsOnboardingOpen(false);
+    window.history.pushState({ screen: 'mill-setup' }, '');
+  };
+
+  // When user clicks "Open Dashboard" from post-login mill setup
+  const handleEnterDashboard = () => {
+    setCurrentScreen('authenticated');
+    setActiveView('launcher');
+    window.history.pushState({ screen: 'authenticated', view: 'launcher' }, '');
+  };
+
+  // When user completes new mill registration on post-login screen
+  const handleRegistrationSuccess = async (authData: any) => {
     setCurrentUser(authData.user);
     setCurrentCompany(authData.company);
     try {
@@ -90,7 +120,6 @@ export function App() {
     }
     setCurrentScreen('authenticated');
     setActiveView('launcher');
-    setIsOnboardingOpen(false);
     window.history.pushState({ screen: 'authenticated', view: 'launcher' }, '');
   };
 
@@ -147,21 +176,17 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#050b1a] text-slate-100 flex flex-col relative selection:bg-blue-600 selection:text-white">
-      {/* 1. Welcome Screen (Matches Reference Page 1) */}
+      {/* 1. Welcome Screen (NO Register buttons - Only Clean Mill Showcase & Sign In) */}
       {currentScreen === 'welcome' && (
         <WelcomeScreen
           onGetStarted={() => {
             setCurrentScreen('login');
             window.history.pushState({ screen: 'login' }, '');
           }}
-          onOpenOnboarding={() => {
-            setIsOnboardingOpen(true);
-            window.history.pushState({ modal: 'onboarding' }, '');
-          }}
         />
       )}
 
-      {/* 2. Login Screen (Matches Reference Page 2) */}
+      {/* 2. Login Screen (NO Register buttons - Only Username, Password & Sign In) */}
       {currentScreen === 'login' && (
         <LoginScreen
           onLoginSuccess={handleLoginSuccess}
@@ -169,14 +194,21 @@ export function App() {
             setCurrentScreen('welcome');
             window.history.pushState({ screen: 'welcome' }, '');
           }}
-          onOpenOnboarding={() => {
-            setIsOnboardingOpen(true);
-            window.history.pushState({ modal: 'onboarding' }, '');
-          }}
         />
       )}
 
-      {/* 3. Authenticated Application Shell (Matches Reference Page 3) */}
+      {/* 3. Post-Login Rice Mill Registration & Activation Screen (login page tharuvatha) */}
+      {currentScreen === 'mill-setup' && currentUser && (
+        <PostLoginMillSetup
+          currentUser={currentUser}
+          currentCompany={currentCompany}
+          onContinueToDashboard={handleEnterDashboard}
+          onRegistrationSuccess={handleRegistrationSuccess}
+          onBackToLogin={handleLogout}
+        />
+      )}
+
+      {/* 4. Authenticated Application Shell (Operations Dashboard & 14 Stages) */}
       {currentScreen === 'authenticated' && currentUser && currentCompany && (
         <>
           <Header
@@ -228,11 +260,11 @@ export function App() {
         </>
       )}
 
-      {/* Onboarding Modal */}
+      {/* Onboarding Modal (if triggered internally) */}
       <OnboardingModal
         isOpen={isOnboardingOpen}
         onClose={() => setIsOnboardingOpen(false)}
-        onOnboardingSuccess={handleLoginSuccess}
+        onOnboardingSuccess={handleRegistrationSuccess}
       />
 
       {/* Planned Module Modal (No fake functionality!) */}

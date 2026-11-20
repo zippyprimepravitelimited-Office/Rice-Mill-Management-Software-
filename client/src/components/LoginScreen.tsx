@@ -6,13 +6,11 @@ import { AuthResponse } from '../types';
 interface LoginScreenProps {
   onLoginSuccess: (authData: AuthResponse) => void;
   onBackToWelcome: () => void;
-  onOpenOnboarding?: () => void;
 }
 
 export const LoginScreen: React.FC<LoginScreenProps> = ({
   onLoginSuccess,
-  onBackToWelcome,
-  onOpenOnboarding
+  onBackToWelcome
 }) => {
   const [username, setUsername] = useState('Zippyricemillmanagement');
   const [password, setPassword] = useState('M.Zippy@909software');
@@ -200,23 +198,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               </button>
             </div>
           </form>
-
-          {/* New Rice Mill Owner Registration (Before entering Dashboard) */}
-          {onOpenOnboarding && (
-            <div className="mt-4 pt-3 border-t border-slate-800 text-center">
-              <span className="text-[11px] text-slate-400 block mb-1.5">
-                New Rice Mill Owner / License Holder?
-              </span>
-              <button
-                type="button"
-                onClick={onOpenOnboarding}
-                className="w-full py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 hover:text-amber-200 text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm group"
-              >
-                <ShieldCheck className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
-                <span>+ Register New Rice Mill Software</span>
-              </button>
-            </div>
-          )}
 
           {/* Quick Credentials Info / 1-Click Login */}
           <div className="mt-4 flex flex-col items-center">
