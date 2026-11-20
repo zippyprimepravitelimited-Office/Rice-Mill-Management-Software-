@@ -11,7 +11,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onGetStarted }) =>
       {/* Ambient background blur for large screens */}
       <div
         className="absolute inset-0 z-0 bg-cover bg-center filter blur-2xl opacity-40 scale-110"
-        style={{ backgroundImage: `url('/landing-page.jpg')` }}
+        style={{ backgroundImage: `url('/landing-page.jpg?v=2')` }}
       />
       <div className="absolute inset-0 z-0 bg-black/60 pointer-events-none" />
 
@@ -19,7 +19,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onGetStarted }) =>
       <div className="relative z-10 w-full max-w-[460px] h-screen max-h-[1024px] flex flex-col justify-between items-center shadow-2xl overflow-hidden bg-black">
         {/* The Exact Reference Screenshot Image as the Full Canvas */}
         <img
-          src="/landing-page.jpg"
+          src="/landing-page.jpg?v=2"
           alt="Welcome to Adhikrit"
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
