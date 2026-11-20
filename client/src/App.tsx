@@ -99,16 +99,9 @@ export function App() {
     } catch (e) {
       console.error(e);
     }
-    // If mill is already registered from an earlier session, open dashboard;
-    // Otherwise, show the mandatory Register Rice Mill setup screen:
-    if (authData.company?.name && localStorage.getItem('ricemill_has_registered_mill') === 'true') {
-      setCurrentScreen('authenticated');
-      setActiveView('launcher');
-      window.history.pushState({ screen: 'authenticated', view: 'launcher' }, '');
-    } else {
-      setCurrentScreen('mill-setup');
-      window.history.pushState({ screen: 'mill-setup' }, '');
-    }
+    // Navigate to post-login mill setup (shows Registration form or Your Rice Mill Details preview):
+    setCurrentScreen('mill-setup');
+    window.history.pushState({ screen: 'mill-setup' }, '');
     setIsOnboardingOpen(false);
   };
 
