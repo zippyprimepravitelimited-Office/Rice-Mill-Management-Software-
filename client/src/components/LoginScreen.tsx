@@ -12,12 +12,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   onLoginSuccess,
   onBackToWelcome
 }) => {
-  const [username, setUsername] = useState('Zippyricemillmanagement');
-  const [password, setPassword] = useState('M.Zippy@909software');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
-  const [showDemoLogins, setShowDemoLogins] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,12 +37,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
     } finally {
       setLoading(false);
     }
-  };
-
-  const setDemoCredentials = (u: string, p: string) => {
-    setUsername(u);
-    setPassword(p);
-    setErrorMessage('');
   };
 
   return (
@@ -198,58 +191,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               </button>
             </div>
           </form>
-
-          {/* Quick Credentials Info / 1-Click Login */}
-          <div className="mt-4 flex flex-col items-center">
-            <button
-              type="button"
-              onClick={() => setShowDemoLogins(!showDemoLogins)}
-              className="text-[11px] text-slate-400 hover:text-amber-300 transition-colors cursor-pointer flex items-center gap-1"
-            >
-              <span>{showDemoLogins ? '▲ Hide Login Credentials' : '▼ Show Login Credentials'}</span>
-            </button>
-
-            {showDemoLogins && (
-              <div className="w-full mt-2.5 p-2.5 rounded-xl bg-[#091126]/90 border border-slate-800 space-y-2 animate-fadeIn">
-                <button
-                  type="button"
-                  onClick={() => setDemoCredentials('Zippyricemillmanagement', 'M.Zippy@909software')}
-                  className="w-full p-2 rounded-lg bg-amber-500/15 border border-amber-500/30 hover:border-amber-400 text-left transition-all cursor-pointer"
-                >
-                  <div className="text-[10.5px] font-bold text-amber-300 flex items-center justify-between">
-                    <span>Zippy Administrator Account</span>
-                    <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-200">ACTIVE</span>
-                  </div>
-                  <div className="text-[9.5px] text-slate-300 mt-0.5">
-                    User: <strong className="text-white">Zippyricemillmanagement</strong>
-                  </div>
-                  <div className="text-[9px] text-slate-400">
-                    Pass: M.Zippy@909software
-                  </div>
-                </button>
-
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setDemoCredentials('admin@swarnaagro.com', 'admin123')}
-                    className="p-1.5 rounded-lg bg-blue-950/60 border border-blue-500/30 hover:border-blue-400 text-left transition-all cursor-pointer"
-                  >
-                    <div className="text-[9.5px] font-bold text-blue-300">Tenant 1 (Swarna)</div>
-                    <div className="text-[8.5px] text-slate-400 truncate">admin@swarnaagro.com</div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setDemoCredentials('owner@kaveririce.com', 'kaveri123')}
-                    className="p-1.5 rounded-lg bg-purple-950/60 border border-purple-500/30 hover:border-purple-400 text-left transition-all cursor-pointer"
-                  >
-                    <div className="text-[9.5px] font-bold text-purple-300">Tenant 2 (Kaveri)</div>
-                    <div className="text-[8.5px] text-slate-400 truncate">owner@kaveririce.com</div>
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
         </div>
 
         {/* FOOTER LINKS */}

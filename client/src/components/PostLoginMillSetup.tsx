@@ -92,7 +92,7 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
         ownerName: formData.ownerName.trim(),
         phone: formData.phone.trim(),
         email: formData.email.trim() || `${formData.companyName.toLowerCase().replace(/\s+/g, '')}@ricemill.com`,
-        password: formData.password || 'M.Zippy@909software',
+        password: formData.password || 'SecurePassword@2026',
         licenseNumber: formData.licenseNumber.trim(),
         fssaiNumber: formData.fssaiNumber.trim(),
         address: formData.address.trim() || 'Mill Factory Premises',
