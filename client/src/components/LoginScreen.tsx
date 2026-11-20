@@ -5,13 +5,11 @@ import { AuthResponse } from '../types';
 
 interface LoginScreenProps {
   onLoginSuccess: (authData: AuthResponse) => void;
-  onOpenOnboarding: () => void;
   onBackToWelcome: () => void;
 }
 
 export const LoginScreen: React.FC<LoginScreenProps> = ({
   onLoginSuccess,
-  onOpenOnboarding,
   onBackToWelcome
 }) => {
   const [username, setUsername] = useState('Zippyricemillmanagement');
@@ -251,17 +249,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 </div>
               </div>
             )}
-          </div>
-
-          {/* Register New Enterprise Mill Link */}
-          <div className="mt-3 text-center">
-            <button
-              type="button"
-              onClick={onOpenOnboarding}
-              className="text-xs text-amber-400 hover:text-amber-300 font-semibold tracking-wide transition-colors cursor-pointer"
-            >
-              + Register New Rice Mill Enterprise
-            </button>
           </div>
         </div>
 

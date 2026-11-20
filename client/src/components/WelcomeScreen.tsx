@@ -16,7 +16,6 @@ import {
 
 interface WelcomeScreenProps {
   onGetStarted: () => void;
-  onOpenOnboarding?: () => void;
 }
 
 const MILL_HIGHLIGHTS = [
@@ -47,8 +46,7 @@ const MILL_HIGHLIGHTS = [
 ];
 
 export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ 
-  onGetStarted,
-  onOpenOnboarding 
+  onGetStarted 
 }) => {
   return (
     <div className="relative min-h-screen w-full flex flex-col justify-between bg-[#02050e] text-slate-100 overflow-x-hidden select-none">
@@ -189,22 +187,12 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             <button
               onClick={onGetStarted}
               aria-label="Launch Rice Mill Management Software"
-              className="flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:from-amber-400 hover:to-amber-500 active:scale-95 text-slate-950 font-black text-base sm:text-lg tracking-wider uppercase shadow-[0_8px_30px_rgba(245,158,11,0.65)] hover:shadow-[0_12px_40px_rgba(245,158,11,0.85)] transition-all duration-200 cursor-pointer flex items-center justify-center gap-3 border-2 border-amber-200/80 group"
+              className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:from-amber-400 hover:to-amber-500 active:scale-95 text-slate-950 font-black text-base sm:text-lg tracking-wider uppercase shadow-[0_8px_30px_rgba(245,158,11,0.65)] hover:shadow-[0_12px_40px_rgba(245,158,11,0.85)] transition-all duration-200 cursor-pointer flex items-center justify-center gap-3 border-2 border-amber-200/80 group"
               title="Click to Launch Rice Mill ERP"
             >
               <span>GET STARTED</span>
               <ArrowRight className="w-5 h-5 text-slate-950 stroke-[3] group-hover:translate-x-1.5 transition-transform" />
             </button>
-
-            {/* Sub-option: Onboard New Mill */}
-            {onOpenOnboarding && (
-              <button
-                onClick={onOpenOnboarding}
-                className="py-3.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/40 text-xs font-bold text-slate-200 hover:text-white transition-all text-center cursor-pointer"
-              >
-                + Register New Mill
-              </button>
-            )}
           </div>
 
         </div>

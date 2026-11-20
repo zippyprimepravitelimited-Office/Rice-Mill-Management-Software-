@@ -7,6 +7,7 @@ interface HeaderProps {
   company: Company;
   activeView: string;
   onToggleView: (view: any) => void;
+  onOpenOnboarding?: () => void;
   onLogout: () => void;
 }
 
@@ -15,6 +16,7 @@ export const Header: React.FC<HeaderProps> = ({
   company,
   activeView,
   onToggleView,
+  onOpenOnboarding,
   onLogout
 }) => {
   return (
@@ -73,8 +75,20 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </div>
 
-        {/* Right: Actions (Theme Moon & Logout Power Button - Matches Reference Page 3) */}
+        {/* Right: Actions */}
         <div className="flex items-center gap-2">
+          {/* Register New Mill (Available Only Post-Login for Authenticated Users) */}
+          {onOpenOnboarding && (
+            <button
+              onClick={onOpenOnboarding}
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 hover:text-amber-200 text-xs font-bold transition-all shadow-sm cursor-pointer"
+              title="Register a new rice mill enterprise"
+            >
+              <Building2 className="w-3.5 h-3.5 text-amber-400" />
+              <span>+ Register Mill</span>
+            </button>
+          )}
+
           {/* Mobile view toggle */}
           <button
             onClick={() => onToggleView(activeView === 'launcher' ? 'dashboard' : 'launcher')}

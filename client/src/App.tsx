@@ -110,7 +110,6 @@ export function App() {
       {currentScreen === 'welcome' && (
         <WelcomeScreen
           onGetStarted={() => setCurrentScreen('login')}
-          onOpenOnboarding={() => setIsOnboardingOpen(true)}
         />
       )}
 
@@ -118,7 +117,6 @@ export function App() {
       {currentScreen === 'login' && (
         <LoginScreen
           onLoginSuccess={handleLoginSuccess}
-          onOpenOnboarding={() => setIsOnboardingOpen(true)}
           onBackToWelcome={() => setCurrentScreen('welcome')}
         />
       )}
@@ -131,6 +129,7 @@ export function App() {
             company={currentCompany}
             activeView={activeView}
             onToggleView={setActiveView}
+            onOpenOnboarding={() => setIsOnboardingOpen(true)}
             onLogout={handleLogout}
           />
 
