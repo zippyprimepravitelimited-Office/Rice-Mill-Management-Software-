@@ -49,9 +49,15 @@ execSync(viteCmd, {
 const clientDist = path.resolve(clientDir, 'dist');
 const rootDist = path.resolve(__dirname, 'dist');
 const rootBuild = path.resolve(__dirname, 'build');
+const rootAssets = path.resolve(__dirname, 'assets');
 
 if (fs.existsSync(clientDist)) {
   console.log('3. Preparing cloud deployment output directories...');
+
+  // Clean stale assets
+  if (fs.existsSync(rootDist)) fs.rmSync(rootDist, { recursive: true, force: true });
+  if (fs.existsSync(rootBuild)) fs.rmSync(rootBuild, { recursive: true, force: true });
+  if (fs.existsSync(rootAssets)) fs.rmSync(rootAssets, { recursive: true, force: true });
 
   // Copy to ./dist
   fs.cpSync(clientDist, rootDist, { recursive: true });

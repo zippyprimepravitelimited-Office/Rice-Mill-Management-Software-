@@ -7,15 +7,9 @@ lerna-debug.log*
 .pnpm-debug.log*
 
 # Build outputs
-dist/
-build/
+# dist/
+# build/
 out/
-/assets/
-/index.html
-/splash-bg.jpg
-/landing-page.jpg
-/landing-page-clean.jpg
-/landing-page-hd.jpg
 
 # Database files
 server/data/*.db
