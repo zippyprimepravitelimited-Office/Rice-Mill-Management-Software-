@@ -16,6 +16,7 @@ import farmersRoutes from './routes/farmers.routes.js';
 import customersRoutes from './routes/customers.routes.js';
 import weighbridgeRoutes from './routes/weighbridge.routes.js';
 import purchasesRoutes from './routes/purchases.routes.js';
+import operationsRoutes from './routes/operations.routes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -45,6 +46,7 @@ app.use('/api/farmers-suppliers', farmersRoutes);
 app.use('/api/customers', customersRoutes);
 app.use('/api/weighbridge', weighbridgeRoutes);
 app.use('/api/paddy-purchase', purchasesRoutes);
+app.use('/api', operationsRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

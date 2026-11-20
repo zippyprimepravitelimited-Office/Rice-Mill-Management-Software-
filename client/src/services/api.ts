@@ -133,6 +133,78 @@ function tryMockFallback<T>(endpoint: string, options: RequestInit = {}): T {
     return mockStore.getPurchase(id) as unknown as T;
   }
 
+  // 5. Quality Lab & Grading
+  if (path === '/quality-lab') {
+    if (method === 'POST') return mockStore.createQualityInspection(body) as unknown as T;
+    return mockStore.getQualityInspections() as unknown as T;
+  }
+
+  // 6. Hydrothermal Parboiling & Drying
+  if (path === '/parboiling') {
+    if (method === 'POST') return mockStore.createParboilingBatch(body) as unknown as T;
+    return mockStore.getParboilingBatches() as unknown as T;
+  }
+
+  // 7. Milling & Emery Whitening
+  if (path === '/milling-process') {
+    if (method === 'POST') return mockStore.createMillingRun(body) as unknown as T;
+    return mockStore.getMillingRuns() as unknown as T;
+  }
+
+  // 8. AI Optical Color Sorting
+  if (path === '/color-sorting') {
+    if (method === 'POST') return mockStore.createColorSortingRun(body) as unknown as T;
+    return mockStore.getColorSortingRuns() as unknown as T;
+  }
+
+  // 9. Finished Goods & Godowns
+  if (path === '/inventory') {
+    if (method === 'POST') return mockStore.createInventoryLot(body) as unknown as T;
+    return mockStore.getInventoryLots() as unknown as T;
+  }
+
+  // 10. By-Product Recovery
+  if (path === '/by-products') {
+    if (method === 'POST') return mockStore.createByProductSale(body) as unknown as T;
+    return mockStore.getByProducts() as unknown as T;
+  }
+
+  // 11. Custom Milling (Job Work)
+  if (path === '/custom-milling') {
+    if (method === 'POST') return mockStore.createCustomMillingJob(body) as unknown as T;
+    return mockStore.getCustomMillingJobs() as unknown as T;
+  }
+
+  // 12. Sales & Dispatch Challan
+  if (path === '/sales-dispatch') {
+    if (method === 'POST') return mockStore.createSalesDispatch(body) as unknown as T;
+    return mockStore.getSalesDispatches() as unknown as T;
+  }
+
+  // 13. Bardana (Gunny Bags)
+  if (path === '/bardana') {
+    if (method === 'POST') return mockStore.createBardanaEntry(body) as unknown as T;
+    return mockStore.getBardanaLedger() as unknown as T;
+  }
+
+  // 14. Financial Ledger & Accounts
+  if (path === '/finance-ledger') {
+    if (method === 'POST') return mockStore.createFinanceVoucher(body) as unknown as T;
+    return mockStore.getFinanceLedger() as unknown as T;
+  }
+
+  // 15. Mill Machinery Maintenance
+  if (path === '/maintenance') {
+    if (method === 'POST') return mockStore.createMaintenanceLog(body) as unknown as T;
+    return mockStore.getMaintenanceLogs() as unknown as T;
+  }
+
+  // 16. System & Multi-Tenant Settings
+  if (path === '/settings') {
+    if (method === 'PUT' || method === 'POST') return mockStore.updateSettings(body) as unknown as T;
+    return mockStore.getSettings() as unknown as T;
+  }
+
   throw new Error(`Endpoint not found: ${endpoint}`);
 }
 
@@ -330,5 +402,113 @@ export const api = {
     }),
 
   getPurchase: (id: number) =>
-    request<{ purchase: any }>(`/paddy-purchase/${id}`)
+    request<{ purchase: any }>(`/paddy-purchase/${id}`),
+
+  // 5. Quality Lab & Grading
+  getQualityInspections: (params?: any) =>
+    request<{ inspections: any[]; summary: any }>('/quality-lab'),
+  createQualityInspection: (payload: any) =>
+    request<{ message: string; inspection: any }>('/quality-lab', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  // 6. Hydrothermal Parboiling & Drying
+  getParboilingBatches: (params?: any) =>
+    request<{ batches: any[]; summary: any }>('/parboiling'),
+  createParboilingBatch: (payload: any) =>
+    request<{ message: string; batch: any }>('/parboiling', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  // 7. Milling & Emery Whitening
+  getMillingRuns: (params?: any) =>
+    request<{ runs: any[]; summary: any }>('/milling-process'),
+  createMillingRun: (payload: any) =>
+    request<{ message: string; run: any }>('/milling-process', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  // 8. AI Optical Color Sorting
+  getColorSortingRuns: (params?: any) =>
+    request<{ runs: any[]; summary: any }>('/color-sorting'),
+  createColorSortingRun: (payload: any) =>
+    request<{ message: string; run: any }>('/color-sorting', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  // 9. Finished Goods & Godowns
+  getInventoryLots: (params?: any) =>
+    request<{ lots: any[]; summary: any }>('/inventory'),
+  createInventoryLot: (payload: any) =>
+    request<{ message: string; lot: any }>('/inventory', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  // 10. By-Product Recovery
+  getByProducts: (params?: any) =>
+    request<{ products: any[]; summary: any }>('/by-products'),
+  createByProductSale: (payload: any) =>
+    request<{ message: string; record: any }>('/by-products', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  // 11. Custom Milling (Job Work / CMR)
+  getCustomMillingJobs: (params?: any) =>
+    request<{ jobs: any[]; summary: any }>('/custom-milling'),
+  createCustomMillingJob: (payload: any) =>
+    request<{ message: string; job: any }>('/custom-milling', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  // 12. Sales & Dispatch Challan
+  getSalesDispatches: (params?: any) =>
+    request<{ orders: any[]; summary: any }>('/sales-dispatch'),
+  createSalesDispatch: (payload: any) =>
+    request<{ message: string; order: any }>('/sales-dispatch', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  // 13. Bardana (Gunny Bags)
+  getBardanaLedger: (params?: any) =>
+    request<{ entries: any[]; summary: any }>('/bardana'),
+  createBardanaEntry: (payload: any) =>
+    request<{ message: string; entry: any }>('/bardana', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  // 14. Financial Ledger & Accounts
+  getFinanceLedger: (params?: any) =>
+    request<{ vouchers: any[]; summary: any }>('/finance-ledger'),
+  createFinanceVoucher: (payload: any) =>
+    request<{ message: string; voucher: any }>('/finance-ledger', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  // 15. Mill Machinery Maintenance
+  getMaintenanceLogs: (params?: any) =>
+    request<{ logs: any[]; summary: any }>('/maintenance'),
+  createMaintenanceLog: (payload: any) =>
+    request<{ message: string; log: any }>('/maintenance', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  // 16. System & Multi-Tenant Settings
+  getSettings: () =>
+    request<{ settings: any }>('/settings'),
+  updateSettings: (payload: any) =>
+    request<{ message: string; settings: any }>('/settings', {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    })
 };

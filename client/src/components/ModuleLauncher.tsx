@@ -2,19 +2,20 @@ import React from 'react';
 import {
   LayoutDashboard,
   Users,
-  Building2,
-  Wheat,
+  Briefcase,
   Scale,
-  CheckCircle2,
+  ShoppingBag,
+  FlaskConical,
+  Flame,
+  Layers,
+  Scan,
   Boxes,
-  Warehouse,
-  Factory,
-  Repeat,
-  Receipt,
+  RefreshCw,
+  Shuffle,
   Truck,
-  Wallet,
-  FileBarChart2,
-  UserCog,
+  PackageCheck,
+  BookOpen,
+  Wrench,
   Settings
 } from 'lucide-react';
 import { ModuleItem } from '../types';
@@ -47,16 +48,10 @@ export const ModuleLauncher: React.FC<ModuleLauncherProps> = ({
             <Users {...props} />
           </div>
         );
-      case 'Building2':
+      case 'Briefcase':
         return (
           <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-blue-500/30">
-            <Building2 {...props} />
-          </div>
-        );
-      case 'Wheat':
-        return (
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-amber-600 to-yellow-500 flex items-center justify-center shadow-lg shadow-amber-500/30">
-            <Wheat {...props} />
+            <Briefcase {...props} />
           </div>
         );
       case 'Scale':
@@ -65,10 +60,34 @@ export const ModuleLauncher: React.FC<ModuleLauncherProps> = ({
             <Scale {...props} />
           </div>
         );
-      case 'CheckCircle2':
+      case 'ShoppingBag':
+        return (
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-amber-600 to-yellow-500 flex items-center justify-center shadow-lg shadow-amber-500/30">
+            <ShoppingBag {...props} />
+          </div>
+        );
+      case 'FlaskConical':
         return (
           <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-teal-600 to-emerald-500 flex items-center justify-center shadow-lg shadow-teal-500/30">
-            <CheckCircle2 {...props} />
+            <FlaskConical {...props} />
+          </div>
+        );
+      case 'Flame':
+        return (
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-red-600 to-orange-500 flex items-center justify-center shadow-lg shadow-red-500/30">
+            <Flame {...props} />
+          </div>
+        );
+      case 'Layers':
+        return (
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+            <Layers {...props} />
+          </div>
+        );
+      case 'Scan':
+        return (
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-cyan-600 to-sky-500 flex items-center justify-center shadow-lg shadow-cyan-500/30">
+            <Scan {...props} />
           </div>
         );
       case 'Boxes':
@@ -77,52 +96,40 @@ export const ModuleLauncher: React.FC<ModuleLauncherProps> = ({
             <Boxes {...props} />
           </div>
         );
-      case 'Warehouse':
+      case 'RefreshCw':
         return (
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-slate-700 to-slate-500 flex items-center justify-center shadow-lg shadow-slate-500/30">
-            <Warehouse {...props} />
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-emerald-600 to-green-500 flex items-center justify-center shadow-lg shadow-emerald-500/30">
+            <RefreshCw {...props} />
           </div>
         );
-      case 'Factory':
+      case 'Shuffle':
         return (
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-rose-600 to-orange-500 flex items-center justify-center shadow-lg shadow-rose-500/30">
-            <Factory {...props} />
-          </div>
-        );
-      case 'Repeat':
-        return (
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-sky-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-sky-500/30">
-            <Repeat {...props} />
-          </div>
-        );
-      case 'Receipt':
-        return (
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-green-600 to-emerald-500 flex items-center justify-center shadow-lg shadow-green-500/30">
-            <Receipt {...props} />
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-sky-600 to-blue-500 flex items-center justify-center shadow-lg shadow-sky-500/30">
+            <Shuffle {...props} />
           </div>
         );
       case 'Truck':
         return (
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-blue-700 to-sky-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-blue-700 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
             <Truck {...props} />
           </div>
         );
-      case 'Wallet':
+      case 'PackageCheck':
         return (
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-amber-600 to-yellow-600 flex items-center justify-center shadow-lg shadow-yellow-500/30">
-            <Wallet {...props} />
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-yellow-600 to-amber-500 flex items-center justify-center shadow-lg shadow-yellow-500/30">
+            <PackageCheck {...props} />
           </div>
         );
-      case 'FileBarChart2':
+      case 'BookOpen':
         return (
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-500/30">
-            <FileBarChart2 {...props} />
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-teal-700 to-emerald-600 flex items-center justify-center shadow-lg shadow-teal-500/30">
+            <BookOpen {...props} />
           </div>
         );
-      case 'UserCog':
+      case 'Wrench':
         return (
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-pink-600 to-rose-500 flex items-center justify-center shadow-lg shadow-pink-500/30">
-            <UserCog {...props} />
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-amber-600 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/30">
+            <Wrench {...props} />
           </div>
         );
       case 'Settings':
@@ -165,16 +172,11 @@ export const ModuleLauncher: React.FC<ModuleLauncherProps> = ({
             <div className="relative p-1 rounded-2xl transition-all duration-300 group-hover:ring-2 group-hover:ring-blue-400/50">
               {getIconElement(mod.icon, mod.id)}
 
-              {/* Status Badge */}
-              {mod.status === 'ACTIVE' ? (
-                <span className="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-emerald-500 text-[8px] font-bold text-white shadow-sm">
-                  Active
-                </span>
-              ) : (
-                <span className="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-slate-800 border border-slate-600 text-[8px] font-bold text-slate-300 shadow-sm">
-                  Plan
-                </span>
-              )}
+              {/* Status Badge: All modules are fully operational & active */}
+              <span className="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-emerald-500 text-[8px] font-bold text-white shadow-sm flex items-center gap-0.5">
+                <span className="w-1 h-1 rounded-full bg-white animate-pulse" />
+                Active
+              </span>
             </div>
 
             {/* Title (Matches White Font in Page 3) */}

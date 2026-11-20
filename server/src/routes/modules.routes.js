@@ -6,16 +6,6 @@ router.use(authenticate);
 
 export const MODULES_METADATA = [
   {
-    id: 'dashboard',
-    title: 'Dashboard',
-    status: 'ACTIVE',
-    category: 'CORE',
-    description: 'Executive analytics, live KPIs, inventory balances, and quick operations launcher.',
-    icon: 'LayoutDashboard',
-    route: '/dashboard',
-    phase: 'Phase 2 (Active)'
-  },
-  {
     id: 'farmers-suppliers',
     title: 'Farmers & Suppliers',
     status: 'ACTIVE',
@@ -23,147 +13,157 @@ export const MODULES_METADATA = [
     description: 'Farmer profiles, commission agents, village data, bank accounts, and outstanding ledgers.',
     icon: 'Users',
     route: '/farmers-suppliers',
-    phase: 'Phase 3 (Active)'
+    phase: 'Active'
   },
   {
     id: 'customers',
-    title: 'Customers',
+    title: 'Customers & Milling Parties',
     status: 'ACTIVE',
     category: 'SALES',
     description: 'Wholesale buyers, retail networks, custom milling parties, GSTIN profiles, and credit limits.',
-    icon: 'Building2',
+    icon: 'Briefcase',
     route: '/customers',
-    phase: 'Phase 3 (Active)'
-  },
-  {
-    id: 'paddy-purchase',
-    title: 'Paddy Purchase',
-    status: 'ACTIVE',
-    category: 'PROCUREMENT',
-    description: 'Own paddy procurement, configurable moisture cuts, bag counts, pricing, and purchase slips.',
-    icon: 'Wheat',
-    route: '/paddy-purchase',
-    phase: 'Phase 3 (Active)'
+    phase: 'Active'
   },
   {
     id: 'weighbridge',
-    title: 'Weighbridge',
+    title: 'Digital Weighbridge',
     status: 'ACTIVE',
     category: 'LOGISTICS',
     description: 'Inward & Outward weighment ticketing, gross/tare net weight computation, and vehicle logs.',
     icon: 'Scale',
     route: '/weighbridge',
-    phase: 'Phase 3 (Active)'
+    phase: 'Active'
   },
   {
-    id: 'quality-control',
-    title: 'Quality Control',
-    status: 'PLANNED',
+    id: 'paddy-purchase',
+    title: 'Paddy Procurement',
+    status: 'ACTIVE',
+    category: 'PROCUREMENT',
+    description: 'Own paddy procurement, configurable moisture cuts, bag counts, pricing, and purchase slips.',
+    icon: 'ShoppingBag',
+    route: '/paddy-purchase',
+    phase: 'Active'
+  },
+  {
+    id: 'quality-lab',
+    title: 'Quality Lab & Grading',
+    status: 'ACTIVE',
     category: 'OPERATIONS',
     description: 'Moisture inspection, foreign matter assessment, broken percentage testing, and grain grading.',
-    icon: 'CheckCircle2',
-    route: '/quality-control',
-    phase: 'Phase 4 (Planned)'
+    icon: 'FlaskConical',
+    route: '/quality-lab',
+    phase: 'Active'
+  },
+  {
+    id: 'parboiling',
+    title: 'Hydrothermal Parboiling & Drying',
+    status: 'ACTIVE',
+    category: 'MANUFACTURING',
+    description: 'Soaking vats, steam boilers, LSU column dryers, and moisture conditioning.',
+    icon: 'Flame',
+    route: '/parboiling',
+    phase: 'Active'
+  },
+  {
+    id: 'milling-process',
+    title: 'Milling & Emery Whitening',
+    status: 'ACTIVE',
+    category: 'MANUFACTURING',
+    description: 'Rubber roll de-husking, paddy separation, emery cone whitening & silky water mist polish.',
+    icon: 'Layers',
+    route: '/milling-process',
+    phase: 'Active'
+  },
+  {
+    id: 'color-sorting',
+    title: 'AI Optical Color Sorting',
+    status: 'ACTIVE',
+    category: 'MANUFACTURING',
+    description: 'Bichromatic CCD cameras, black peck defect ejection, chalky separation & purity validation.',
+    icon: 'Scan',
+    route: '/color-sorting',
+    phase: 'Active'
   },
   {
     id: 'inventory',
-    title: 'Inventory Management',
-    status: 'PLANNED',
+    title: 'Finished Goods & Godowns',
+    status: 'ACTIVE',
     category: 'INVENTORY',
-    description: 'Strict segregation of Own vs Customer stock, lot/batch tracking, adjustments, and reorder levels.',
+    description: 'Bag packing (25kg/50kg), stack numbers, multi-godown storage, QR traceability & stock.',
     icon: 'Boxes',
     route: '/inventory',
-    phase: 'Phase 4 (Planned)'
+    phase: 'Active'
   },
   {
-    id: 'godowns',
-    title: 'Godown Management',
-    status: 'PLANNED',
+    id: 'by-products',
+    title: 'By-Product Recovery',
+    status: 'ACTIVE',
     category: 'INVENTORY',
-    description: 'Warehouse locations, silo capacities, stack management, and inter-godown stock transfers.',
-    icon: 'Warehouse',
-    route: '/godowns',
-    phase: 'Phase 4 (Planned)'
-  },
-  {
-    id: 'production',
-    title: 'Production & Milling',
-    status: 'PLANNED',
-    category: 'MANUFACTURING',
-    description: 'Milling batches, raw/boiled processing, head rice yield calculation, broken/bran/husk recovery.',
-    icon: 'Factory',
-    route: '/production',
-    phase: 'Phase 4 (Planned)'
+    description: 'De-oiled rice bran (with oil %), boiler husk fuel & broken rice (Zero broken, 1/2 broken).',
+    icon: 'RefreshCw',
+    route: '/by-products',
+    phase: 'Active'
   },
   {
     id: 'custom-milling',
-    title: 'Custom Milling',
-    status: 'PLANNED',
+    title: 'Custom Milling (Job Work)',
+    status: 'ACTIVE',
     category: 'OPERATIONS',
-    description: 'Separate customer paddy intake, milling job cards, byproduct credits, and delivery challans.',
-    icon: 'Repeat',
+    description: 'Govt Civil Supplies & Private party paddy intake, outturn ratio (67% Raw / 68% Boiled), delivery challan.',
+    icon: 'Shuffle',
     route: '/custom-milling',
-    phase: 'Phase 5 (Planned)'
+    phase: 'Active'
   },
   {
-    id: 'sales',
-    title: 'Sales Management',
-    status: 'PLANNED',
+    id: 'sales-dispatch',
+    title: 'Sales & Dispatch Challan',
+    status: 'ACTIVE',
     category: 'SALES',
-    description: 'Rice sales orders, bag-level billing, automated GST invoices, and customer receipt logs.',
-    icon: 'Receipt',
-    route: '/sales',
-    phase: 'Phase 5 (Planned)'
-  },
-  {
-    id: 'dispatch',
-    title: 'Dispatch Management',
-    status: 'PLANNED',
-    category: 'LOGISTICS',
-    description: 'Vehicle gate passes, driver documentation, delivery tracking, and stock-out locks.',
+    description: 'Commercial GST tax invoices, vehicle gate pass, GST E-Way bill & multi-state dispatch clearance.',
     icon: 'Truck',
-    route: '/dispatch',
-    phase: 'Phase 5 (Planned)'
+    route: '/sales-dispatch',
+    phase: 'Active'
   },
   {
-    id: 'accounts',
-    title: 'Accounts & Payments',
-    status: 'PLANNED',
+    id: 'bardana',
+    title: 'Bardana (Gunny Bags)',
+    status: 'ACTIVE',
+    category: 'INVENTORY',
+    description: 'New HDPE bags, Jute bags, supplier inward, packing issue, customer returns & stock tally.',
+    icon: 'PackageCheck',
+    route: '/bardana',
+    phase: 'Active'
+  },
+  {
+    id: 'finance-ledger',
+    title: 'Financial Ledger & Accounts',
+    status: 'ACTIVE',
     category: 'FINANCE',
-    description: 'Double-entry daybook vouchers, supplier payments, customer collections, and daily mill expenses.',
-    icon: 'Wallet',
-    route: '/accounts',
-    phase: 'Phase 6 (Planned)'
+    description: 'Farmer payments, customer receipts, mill expenses (HT power, hamali, diesel), cash book & day book.',
+    icon: 'BookOpen',
+    route: '/finance-ledger',
+    phase: 'Active'
   },
   {
-    id: 'reports',
-    title: 'Reports',
-    status: 'PLANNED',
-    category: 'ANALYTICS',
-    description: 'Yield analysis, stock registers, party ledgers, tax summaries, and printable statements.',
-    icon: 'FileBarChart2',
-    route: '/reports',
-    phase: 'Phase 6 (Planned)'
-  },
-  {
-    id: 'users',
-    title: 'User Management',
-    status: 'PLANNED',
-    category: 'SETTINGS',
-    description: 'Role-based access control (Super Admin, Manager, Operator, Accountant) and security logs.',
-    icon: 'UserCog',
-    route: '/users',
-    phase: 'Phase 6 (Planned)'
+    id: 'maintenance',
+    title: 'Mill Machinery Maintenance',
+    status: 'ACTIVE',
+    category: 'OPERATIONS',
+    description: 'Rubber roll operating hours, emery cone sieve screens, boiler maintenance & motor greasing logs.',
+    icon: 'Wrench',
+    route: '/maintenance',
+    phase: 'Active'
   },
   {
     id: 'settings',
-    title: 'Settings',
-    status: 'PLANNED',
+    title: 'System & Multi-Tenant Settings',
+    status: 'ACTIVE',
     category: 'SETTINGS',
-    description: 'Company profiles, moisture deduction matrix, financial year, and milling charge rates.',
+    description: 'Pan-India mill license, state tax rates, weighbridge RS232 indicator setup & anti-piracy lock.',
     icon: 'Settings',
     route: '/settings',
-    phase: 'Phase 6 (Planned)'
+    phase: 'Active'
   }
 ];
 

@@ -11,6 +11,18 @@ import { FarmersSuppliersModule } from './components/modules/FarmersSuppliersMod
 import { CustomersModule } from './components/modules/CustomersModule';
 import { WeighbridgeModule } from './components/modules/WeighbridgeModule';
 import { PaddyPurchaseModule } from './components/modules/PaddyPurchaseModule';
+import { QualityLabModule } from './components/modules/QualityLabModule';
+import { ParboilingDryingModule } from './components/modules/ParboilingDryingModule';
+import { MillingWhiteningModule } from './components/modules/MillingWhiteningModule';
+import { ColorSortingModule } from './components/modules/ColorSortingModule';
+import { FinishedGoodsGodownsModule } from './components/modules/FinishedGoodsGodownsModule';
+import { ByProductRecoveryModule } from './components/modules/ByProductRecoveryModule';
+import { CustomMillingModule } from './components/modules/CustomMillingModule';
+import { SalesDispatchModule } from './components/modules/SalesDispatchModule';
+import { BardanaModule } from './components/modules/BardanaModule';
+import { FinanceLedgerModule } from './components/modules/FinanceLedgerModule';
+import { MachineryMaintenanceModule } from './components/modules/MachineryMaintenanceModule';
+import { SettingsModule } from './components/modules/SettingsModule';
 import { api, getAuthToken, removeAuthToken } from './services/api';
 import { User, Company, ModuleItem } from './types';
 import { Loader2 } from 'lucide-react';
@@ -128,25 +140,8 @@ export function App() {
   };
 
   const handleSelectModule = (mod: ModuleItem) => {
-    if (mod.id === 'dashboard') {
-      setActiveView('dashboard');
-      window.history.pushState({ screen: 'authenticated', view: 'dashboard' }, '');
-    } else if (mod.id === 'farmers-suppliers') {
-      setActiveView('farmers-suppliers');
-      window.history.pushState({ screen: 'authenticated', view: 'farmers-suppliers' }, '');
-    } else if (mod.id === 'customers') {
-      setActiveView('customers');
-      window.history.pushState({ screen: 'authenticated', view: 'customers' }, '');
-    } else if (mod.id === 'weighbridge') {
-      setActiveView('weighbridge');
-      window.history.pushState({ screen: 'authenticated', view: 'weighbridge' }, '');
-    } else if (mod.id === 'paddy-purchase') {
-      setActiveView('paddy-purchase');
-      window.history.pushState({ screen: 'authenticated', view: 'paddy-purchase' }, '');
-    } else {
-      setSelectedModule(mod);
-      window.history.pushState({ screen: 'authenticated', view: activeView, modal: mod.id }, '');
-    }
+    setActiveView(mod.id);
+    window.history.pushState({ screen: 'authenticated', view: mod.id }, '');
   };
 
   const handleToggleView = (view: string) => {
@@ -258,6 +253,42 @@ export function App() {
             )}
             {activeView === 'paddy-purchase' && (
               <PaddyPurchaseModule onBack={() => handleToggleView('launcher')} />
+            )}
+            {activeView === 'quality-lab' && (
+              <QualityLabModule onBack={() => handleToggleView('launcher')} />
+            )}
+            {activeView === 'parboiling' && (
+              <ParboilingDryingModule onBack={() => handleToggleView('launcher')} />
+            )}
+            {activeView === 'milling-process' && (
+              <MillingWhiteningModule onBack={() => handleToggleView('launcher')} />
+            )}
+            {activeView === 'color-sorting' && (
+              <ColorSortingModule onBack={() => handleToggleView('launcher')} />
+            )}
+            {activeView === 'inventory' && (
+              <FinishedGoodsGodownsModule onBack={() => handleToggleView('launcher')} />
+            )}
+            {activeView === 'by-products' && (
+              <ByProductRecoveryModule onBack={() => handleToggleView('launcher')} />
+            )}
+            {activeView === 'custom-milling' && (
+              <CustomMillingModule onBack={() => handleToggleView('launcher')} />
+            )}
+            {activeView === 'sales-dispatch' && (
+              <SalesDispatchModule onBack={() => handleToggleView('launcher')} />
+            )}
+            {activeView === 'bardana' && (
+              <BardanaModule onBack={() => handleToggleView('launcher')} />
+            )}
+            {activeView === 'finance-ledger' && (
+              <FinanceLedgerModule onBack={() => handleToggleView('launcher')} />
+            )}
+            {activeView === 'maintenance' && (
+              <MachineryMaintenanceModule onBack={() => handleToggleView('launcher')} />
+            )}
+            {activeView === 'settings' && (
+              <SettingsModule onBack={() => handleToggleView('launcher')} />
             )}
           </main>
         </>
