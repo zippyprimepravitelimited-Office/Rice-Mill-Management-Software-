@@ -211,10 +211,38 @@ export class MockEnterpriseStore {
     companies.push(newCompany);
     users.push(newUser);
 
+    const currentUserId = Number(localStorage.getItem(STORAGE_KEYS.CURRENT_USER_ID));
+    let activeUser = users.find((u: any) => u.id === currentUserId);
+    if (activeUser) {
+      activeUser.tenantId = newCompanyId;
+      activeUser.companyName = newCompany.name;
+      activeUser.companyCode = newCompany.code;
+    } else {
+      activeUser = newUser;
+    }
+
     setStored(STORAGE_KEYS.COMPANIES, companies);
     setStored(STORAGE_KEYS.USERS, users);
+    localStorage.setItem(STORAGE_KEYS.CURRENT_TENANT_ID, String(newCompanyId));
+    localStorage.setItem(STORAGE_KEYS.CURRENT_USER_ID, String(activeUser.id));
 
-    return this.login({ username: payload.email, password: payload.password });
+    const token = 'local-enterprise-jwt-' + btoa(`${activeUser.id}:${newCompany.id}:${Date.now()}`);
+
+    return {
+      message: 'Rice Mill registered & bound successfully',
+      token,
+      user: {
+        id: activeUser.id,
+        tenantId: activeUser.tenantId,
+        fullName: activeUser.fullName,
+        username: activeUser.username,
+        email: activeUser.email,
+        role: activeUser.role,
+        companyName: newCompany.name,
+        companyCode: newCompany.code
+      },
+      company: newCompany
+    };
   }
 
   getMetrics(): { metrics: DashboardMetrics; meta: any } {

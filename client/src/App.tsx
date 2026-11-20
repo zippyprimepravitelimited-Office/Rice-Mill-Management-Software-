@@ -197,12 +197,11 @@ export function App() {
         />
       )}
 
-      {/* 3. Post-Login Rice Mill Registration & Activation Screen (login page tharuvatha) */}
+      {/* 3. Post-Login Rice Mill Registration Screen (login page tharuvatha) */}
       {currentScreen === 'mill-setup' && currentUser && (
         <PostLoginMillSetup
           currentUser={currentUser}
           currentCompany={currentCompany}
-          onContinueToDashboard={handleEnterDashboard}
           onRegistrationSuccess={handleRegistrationSuccess}
           onBackToLogin={handleLogout}
         />
