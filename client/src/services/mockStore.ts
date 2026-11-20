@@ -13,15 +13,15 @@ const STORAGE_KEYS = {
   VARIETIES: 'ricemill_store_varieties'
 };
 
-// Default seed company
+// Default seed company (available for sample fill, but not attached to fresh login)
 const DEFAULT_COMPANY: Company = {
   id: 1,
   code: 'STA01',
   name: 'Sri Thirumala Agro Industries',
   businessType: 'OWN_AND_CUSTOM',
-  ownerName: 'Zippy Administrator',
-  phone: '+91 99999 88888',
-  email: 'zippy@ricemill.com',
+  ownerName: 'Managing Director',
+  phone: '+91 98480 12345',
+  email: 'admin@ricemill.com',
   address: 'Main Industrial Area, Mill Bypass Road',
   state: 'Telangana',
   district: 'Karimnagar',
@@ -30,18 +30,19 @@ const DEFAULT_COMPANY: Company = {
   licenseNumber: 'TS-KRN-RML-2022/41'
 };
 
-// Default seed users
+// Default seed users: Zippy administrator starts UNREGISTERED so buyer must register their mill!
 const DEFAULT_USERS = [
   {
     id: 1,
-    tenantId: 1,
-    fullName: 'Zippy Administrator',
+    tenantId: null,
+    fullName: 'Mill Administrator',
     username: 'Zippyricemillmanagement',
-    email: 'zippy@ricemill.com',
+    email: 'admin@zippyricemill.com',
     password: 'M.Zippy@909software',
     role: 'OWNER',
-    companyName: 'Sri Thirumala Agro Industries',
-    companyCode: 'STA01'
+    companyName: '',
+    companyCode: '',
+    hasRegisteredMill: false
   },
   {
     id: 2,
@@ -90,16 +91,28 @@ export class MockEnterpriseStore {
   }
 
   init() {
+    const hasRegistered = localStorage.getItem('ricemill_has_registered_mill') === 'true';
     const users = getStored(STORAGE_KEYS.USERS, []);
+    
     if (!users || users.length === 0) {
       setStored(STORAGE_KEYS.USERS, DEFAULT_USERS);
     } else {
       // Ensure Zippyricemillmanagement exists
-      const exists = users.some((u: any) => u.username.toLowerCase() === 'zippyricemillmanagement');
-      if (!exists) {
+      const zippyIndex = users.findIndex((u: any) => u.username?.toLowerCase() === 'zippyricemillmanagement');
+      if (zippyIndex === -1) {
         users.unshift(DEFAULT_USERS[0]);
-        setStored(STORAGE_KEYS.USERS, users);
+      } else if (!hasRegistered) {
+        // If user has not explicitly registered their mill yet, reset any legacy auto-attached company!
+        users[zippyIndex].tenantId = null;
+        users[zippyIndex].companyName = '';
+        users[zippyIndex].companyCode = '';
+        users[zippyIndex].hasRegisteredMill = false;
       }
+      setStored(STORAGE_KEYS.USERS, users);
+    }
+
+    if (!hasRegistered) {
+      localStorage.removeItem(STORAGE_KEYS.CURRENT_TENANT_ID);
     }
 
     const companies = getStored(STORAGE_KEYS.COMPANIES, []);
@@ -113,7 +126,7 @@ export class MockEnterpriseStore {
     const uname = credentials.username.trim().toLowerCase();
     
     const user = users.find((u: any) => 
-      (u.username.toLowerCase() === uname || u.email.toLowerCase() === uname) && 
+      (u.username?.toLowerCase() === uname || u.email?.toLowerCase() === uname) && 
       u.password === credentials.password
     );
 
@@ -121,56 +134,68 @@ export class MockEnterpriseStore {
       throw new Error('Invalid username or password.');
     }
 
+    const hasRegistered = localStorage.getItem('ricemill_has_registered_mill') === 'true' || !!user.hasRegisteredMill;
     const companies = getStored(STORAGE_KEYS.COMPANIES, [DEFAULT_COMPANY]);
-    const company = companies.find((c: any) => c.id === user.tenantId) || DEFAULT_COMPANY;
+    
+    // Only return a company if the buyer has ACTUALLY registered their mill!
+    const company = (hasRegistered && user.tenantId)
+      ? (companies.find((c: any) => c.id === user.tenantId) || null)
+      : null;
 
     localStorage.setItem(STORAGE_KEYS.CURRENT_USER_ID, String(user.id));
-    localStorage.setItem(STORAGE_KEYS.CURRENT_TENANT_ID, String(company.id));
+    if (company) {
+      localStorage.setItem(STORAGE_KEYS.CURRENT_TENANT_ID, String(company.id));
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.CURRENT_TENANT_ID);
+    }
 
-    const token = 'local-enterprise-jwt-' + btoa(`${user.id}:${company.id}:${Date.now()}`);
+    const token = 'local-enterprise-jwt-' + btoa(`${user.id}:${company?.id || 0}:${Date.now()}`);
 
     return {
       message: 'Login successful (Enterprise Cloud)',
       token,
       user: {
         id: user.id,
-        tenantId: user.tenantId,
+        tenantId: company ? user.tenantId : null,
         fullName: user.fullName,
         username: user.username,
         email: user.email,
         role: user.role,
-        companyName: company.name,
-        companyCode: company.code
+        companyName: company ? company.name : '',
+        companyCode: company ? company.code : ''
       },
-      company
+      company: company as any
     };
   }
 
-  getCurrentUser(): { user: User; company: Company } {
+  getCurrentUser(): { user: User; company: Company | null } {
     const userId = Number(localStorage.getItem(STORAGE_KEYS.CURRENT_USER_ID)) || 1;
     const users = getStored(STORAGE_KEYS.USERS, DEFAULT_USERS);
     const user = users.find((u: any) => u.id === userId) || DEFAULT_USERS[0];
 
+    const hasRegistered = localStorage.getItem('ricemill_has_registered_mill') === 'true' || !!user.hasRegisteredMill;
     const companies = getStored(STORAGE_KEYS.COMPANIES, [DEFAULT_COMPANY]);
-    const company = companies.find((c: any) => c.id === user.tenantId) || DEFAULT_COMPANY;
+    const company = (hasRegistered && user.tenantId)
+      ? (companies.find((c: any) => c.id === user.tenantId) || null)
+      : null;
 
     return {
       user: {
         id: user.id,
-        tenantId: user.tenantId,
+        tenantId: company ? user.tenantId : null,
         fullName: user.fullName,
         username: user.username,
         email: user.email,
         role: user.role,
-        companyName: company.name,
-        companyCode: company.code
+        companyName: company ? company.name : '',
+        companyCode: company ? company.code : ''
       },
-      company
+      company: company as any
     };
   }
 
   onboardCompany(payload: any): AuthResponse {
-    const companies = getStored(STORAGE_KEYS.COMPANIES, [DEFAULT_COMPANY]);
+    const companies = getStored(STORAGE_KEYS.COMPANIES, []);
     const users = getStored(STORAGE_KEYS.USERS, DEFAULT_USERS);
 
     const newCompanyId = companies.length + 1;
@@ -190,8 +215,8 @@ export class MockEnterpriseStore {
       email: payload.email,
       address: payload.address,
       state: payload.state || 'Telangana',
-      district: payload.district,
-      gstin: payload.gstin,
+      district: payload.district || 'General District',
+      gstin: payload.gstin || '',
       fssaiNumber: payload.fssaiNumber || payload.fssai_number,
       licenseNumber: payload.licenseNumber || payload.license_number
     };
@@ -205,7 +230,8 @@ export class MockEnterpriseStore {
       password: payload.password,
       role: 'OWNER',
       companyName: newCompany.name,
-      companyCode: newCompany.code
+      companyCode: newCompany.code,
+      hasRegisteredMill: true
     };
 
     companies.push(newCompany);
@@ -217,12 +243,14 @@ export class MockEnterpriseStore {
       activeUser.tenantId = newCompanyId;
       activeUser.companyName = newCompany.name;
       activeUser.companyCode = newCompany.code;
+      activeUser.hasRegisteredMill = true;
     } else {
       activeUser = newUser;
     }
 
     setStored(STORAGE_KEYS.COMPANIES, companies);
     setStored(STORAGE_KEYS.USERS, users);
+    localStorage.setItem('ricemill_has_registered_mill', 'true');
     localStorage.setItem(STORAGE_KEYS.CURRENT_TENANT_ID, String(newCompanyId));
     localStorage.setItem(STORAGE_KEYS.CURRENT_USER_ID, String(activeUser.id));
 

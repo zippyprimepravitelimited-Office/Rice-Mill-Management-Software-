@@ -271,7 +271,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           <span>Packaging</span>
         </div>
         <div className="text-[10.5px] text-slate-400 font-medium">
-          © 2024 Sri Thirumala Agro Industries. All rights reserved.
+          © 2024 Rice Mill Management Software. All rights reserved.
         </div>
       </footer>
 

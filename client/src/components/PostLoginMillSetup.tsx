@@ -33,20 +33,20 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
   onBackToLogin
 }) => {
   // Always present the official "Register Rice Mill" form right after login.
-  // The buyer registers their rice mill with FSSAI & License, and THEN opens the dashboard.
+  // Every field starts completely clean & empty so the buyer enters their own Rice Mill!
   const [formData, setFormData] = useState({
-    companyName: currentCompany?.name || '',
-    companyCode: currentCompany?.code || '',
-    ownerName: currentCompany?.ownerName || currentUser.name || '',
-    phone: currentCompany?.phone || '',
+    companyName: '',
+    companyCode: '',
+    ownerName: '',
+    phone: '',
     email: currentUser.username ? `${currentUser.username.toLowerCase()}@ricemill.com` : 'owner@ricemill.com',
     password: 'M.Zippy@909software',
-    licenseNumber: currentCompany?.licenseNumber || '',
-    fssaiNumber: currentCompany?.fssaiNumber || '',
-    gstin: currentCompany?.gstin || '',
-    address: currentCompany?.address || '',
-    state: currentCompany?.state || 'Telangana',
-    district: currentCompany?.district || '',
+    licenseNumber: '',
+    fssaiNumber: '',
+    gstin: '',
+    address: '',
+    state: 'Telangana',
+    district: '',
     capacity: '120',
     businessType: 'OWN_AND_CUSTOM',
     enableParboiled: true,
@@ -230,10 +230,10 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
               type="button"
               onClick={handleQuickFillExample}
               className="text-xs text-amber-300 hover:text-white px-3 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-all cursor-pointer font-bold flex items-center gap-1.5"
-              title="Click to fill Sri Thirumala Agro Industries sample details"
+              title="Click to auto-fill sample details for quick testing"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>Fill Example: Sri Thirumala Agro</span>
+              <span>Fill Sample Mill Details (Demo)</span>
             </button>
           </div>
 
@@ -264,7 +264,7 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
                   name="companyName"
                   value={formData.companyName}
                   onChange={handleChange}
-                  placeholder="e.g. Sri Thirumala Agro Industries"
+                  placeholder="మీ రైస్ మిల్ పేరు ఎంటర్ చేయండి (Enter Rice Mill Name)"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-amber-500/40 text-white text-sm font-semibold focus:outline-none focus:border-amber-400 shadow-inner"
                   required
                 />
@@ -278,7 +278,7 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
                   name="companyCode"
                   value={formData.companyCode}
                   onChange={handleChange}
-                  placeholder="e.g. STA01"
+                  placeholder="e.g. RML01"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs uppercase font-mono focus:outline-none focus:border-amber-400"
                 />
               </div>
@@ -301,7 +301,7 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
                     name="fssaiNumber"
                     value={formData.fssaiNumber}
                     onChange={handleChange}
-                    placeholder="e.g. 10020042001982"
+                    placeholder="14-అంకెల FSSAI లైసెన్స్ నంబర్ ఎంటర్ చేయండి"
                     maxLength={14}
                     className="w-full px-3.5 py-2 rounded-lg bg-slate-900 border border-amber-500/40 text-amber-300 font-mono text-xs focus:outline-none focus:ring-1 focus:ring-amber-400"
                     required
@@ -320,7 +320,7 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
                     name="licenseNumber"
                     value={formData.licenseNumber}
                     onChange={handleChange}
-                    placeholder="e.g. AP-IND-2024-9981"
+                    placeholder="ఫ్యాక్టరీ / మిల్ రిజిస్ట్రేషన్ లైసెన్స్ నంబర్"
                     className="w-full px-3.5 py-2 rounded-lg bg-slate-900 border border-amber-500/40 text-amber-300 font-mono text-xs focus:outline-none focus:ring-1 focus:ring-amber-400"
                     required
                   />
@@ -342,7 +342,7 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
                   name="ownerName"
                   value={formData.ownerName}
                   onChange={handleChange}
-                  placeholder="Managing Director"
+                  placeholder="మిల్ యజమాని / MD పేరు ఎంటర్ చేయండి"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-400"
                   required
                 />
@@ -357,7 +357,7 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="e.g. 9848012345"
+                  placeholder="మొబైల్ నంబర్ (e.g. 9848012345)"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-400"
                   required
                 />
@@ -372,7 +372,7 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
                   name="gstin"
                   value={formData.gstin}
                   onChange={handleChange}
-                  placeholder="36AAACS1429B1Z8"
+                  placeholder="జీఎస్టీ నంబర్ (ఐచ్ఛికం - 15 అంకెలు)"
                   maxLength={15}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs uppercase font-mono focus:outline-none focus:border-amber-400"
                 />
@@ -390,7 +390,7 @@ export const PostLoginMillSetup: React.FC<PostLoginMillSetupProps> = ({
                   name="address"
                   value={formData.address}
                   onChange={handleChange}
-                  placeholder="Plot / Survey No, Industrial Area"
+                  placeholder="మిల్ ప్లాంట్ చిరునామా / లొకేషన్"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-400"
                   required
                 />

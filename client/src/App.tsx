@@ -40,8 +40,12 @@ export function App() {
         setCurrentCompany(data.company);
         const modRes = await api.getModules();
         setModules(modRes.modules);
-        // Take them to the post-login mill setup / selection screen
-        setCurrentScreen('mill-setup');
+        // If mill is already registered, take to authenticated dashboard, else to Register Rice Mill setup
+        if (data.company?.name && localStorage.getItem('ricemill_has_registered_mill') === 'true') {
+          setCurrentScreen('authenticated');
+        } else {
+          setCurrentScreen('mill-setup');
+        }
       } catch (err) {
         console.warn('Session expired or invalid, returning to welcome screen.');
         removeAuthToken();
@@ -95,10 +99,17 @@ export function App() {
     } catch (e) {
       console.error(e);
     }
-    // "login page tharuvatha rigister mill option pettali"
-    setCurrentScreen('mill-setup');
+    // If mill is already registered from an earlier session, open dashboard;
+    // Otherwise, show the mandatory Register Rice Mill setup screen:
+    if (authData.company?.name && localStorage.getItem('ricemill_has_registered_mill') === 'true') {
+      setCurrentScreen('authenticated');
+      setActiveView('launcher');
+      window.history.pushState({ screen: 'authenticated', view: 'launcher' }, '');
+    } else {
+      setCurrentScreen('mill-setup');
+      window.history.pushState({ screen: 'mill-setup' }, '');
+    }
     setIsOnboardingOpen(false);
-    window.history.pushState({ screen: 'mill-setup' }, '');
   };
 
   // When user clicks "Open Dashboard" from post-login mill setup
