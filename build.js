@@ -29,7 +29,18 @@ if (!fs.existsSync(clientNodeModules)) {
 
 // 2. Build React Frontend using Vite
 console.log('2. Building React Frontend with Vite...');
-execSync('npm run build', {
+const isWin = process.platform === 'win32';
+const viteExt = isWin ? '.cmd' : '';
+const clientVitePkg = path.join(clientDir, 'node_modules', 'vite', 'package.json');
+const rootVitePkg = path.join(__dirname, 'node_modules', 'vite', 'package.json');
+
+const viteCmd = fs.existsSync(clientVitePkg)
+  ? `"${path.join(clientDir, 'node_modules', '.bin', 'vite' + viteExt)}" build`
+  : fs.existsSync(rootVitePkg)
+  ? `"${path.join(__dirname, 'node_modules', '.bin', 'vite' + viteExt)}" build`
+  : 'npx vite build';
+
+execSync(viteCmd, {
   cwd: clientDir,
   stdio: 'inherit'
 });

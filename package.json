@@ -9,7 +9,6 @@
     "server"
   ],
   "scripts": {
-    "postinstall": "npm --prefix client install",
     "build": "node build.js",
     "start": "node server/src/server.js",
     "server": "node server/src/server.js",
@@ -17,6 +16,13 @@
     "test": "node server/src/test/run_tests.js"
   },
   "dependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "jimp": "^1.6.1",
+    "lucide-react": "^0.395.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "typescript": "^5.4.5",
     "vite": "^5.3.1"
   },
