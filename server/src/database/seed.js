@@ -1,9 +1,32 @@
 import { initDatabase, execute, queryOne, queryAll } from './adapter.js';
 import { hashPassword } from '../utils/crypto.js';
 
+export function ensureZippyAdmin() {
+  try {
+    const zippyHash = hashPassword('M.Zippy@909software');
+    const primaryCompany = queryOne('SELECT id FROM companies ORDER BY id ASC LIMIT 1');
+    const tenantId = primaryCompany ? primaryCompany.id : 1;
+
+    const zippyUser = queryOne('SELECT id FROM users WHERE LOWER(username) = LOWER(?)', ['Zippyricemillmanagement']);
+    if (!zippyUser) {
+      execute(`
+        INSERT INTO users (tenant_id, full_name, username, email, password_hash, role, phone, is_active)
+        VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+      `, [tenantId, 'Zippy Administrator', 'Zippyricemillmanagement', 'zippy@ricemill.com', zippyHash, 'OWNER', '+91 99999 88888']);
+      console.log('✓ Successfully created user Zippyricemillmanagement with role OWNER.');
+    } else {
+      execute('UPDATE users SET password_hash = ?, is_active = 1 WHERE id = ?', [zippyHash, zippyUser.id]);
+      console.log('✓ Updated password for Zippyricemillmanagement.');
+    }
+  } catch (err) {
+    console.warn('Warning in ensureZippyAdmin:', err.message);
+  }
+}
+
 export function runSeed() {
   console.log('--- Initializing Database & Running Seed ---');
   initDatabase();
+  ensureZippyAdmin();
 
   // Check if already seeded
   const existingCompany = queryOne('SELECT id FROM companies WHERE code = ?', ['SWARNA01']);
