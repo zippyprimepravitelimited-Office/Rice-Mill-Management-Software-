@@ -212,10 +212,11 @@ export const PaddyPurchaseModule: React.FC<PaddyPurchaseModuleProps> = ({ onBack
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
-            className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 transition-colors"
-            title="Back to Launcher"
+            className="py-2 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700/80 transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+            title="Go Back to Module Launcher Grid"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-4 h-4 text-amber-400" />
+            <span className="text-xs font-bold">Back</span>
           </button>
           <div>
             <div className="flex items-center gap-2">
@@ -418,12 +419,24 @@ export const PaddyPurchaseModule: React.FC<PaddyPurchaseModuleProps> = ({ onBack
                 <Wheat className="w-5 h-5 text-amber-400" />
                 <h3 className="text-lg font-bold text-white">New Paddy Purchase & Inward Stock Entry</h3>
               </div>
-              <button
-                onClick={() => setIsAddOpen(false)}
-                className="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsAddOpen(false)}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 text-xs font-semibold transition-colors cursor-pointer"
+                  title="Back to Purchases"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Back</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsAddOpen(false)}
+                  className="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
             {formError && (
@@ -834,14 +847,17 @@ export const PaddyPurchaseModule: React.FC<PaddyPurchaseModuleProps> = ({ onBack
 
             <div className="flex justify-end gap-2 mt-6">
               <button
+                type="button"
                 onClick={() => setPrintPurchase(null)}
-                className="px-4 py-2 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold"
+                className="px-4 py-2 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold flex items-center gap-1 cursor-pointer"
               >
-                Close
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Back</span>
               </button>
               <button
+                type="button"
                 onClick={() => window.print()}
-                className="px-4 py-2 rounded bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold flex items-center gap-1.5"
+                className="px-4 py-2 rounded bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
               >
                 <Printer className="w-4 h-4" />
                 <span>Print Voucher</span>

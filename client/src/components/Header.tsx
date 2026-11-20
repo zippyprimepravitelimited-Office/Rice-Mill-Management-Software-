@@ -1,5 +1,5 @@
 import React from 'react';
-import { Power, Moon, Bell, Building2, User as UserIcon, Shield, Sparkles } from 'lucide-react';
+import { Power, Moon, Bell, Building2, User as UserIcon, Shield, Sparkles, ArrowLeft } from 'lucide-react';
 import { User, Company } from '../types';
 
 interface HeaderProps {
@@ -49,28 +49,41 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Center: View Switcher (Launcher Grid vs Analytics Dashboard) */}
-        <div className="hidden md:flex items-center bg-[#101d42] border border-[#1e3575] rounded-xl p-1 text-xs">
-          <button
-            onClick={() => onToggleView('launcher')}
-            className={`py-1.5 px-3 rounded-lg font-bold transition-all ${
-              activeView === 'launcher'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            Module Grid
-          </button>
-          <button
-            onClick={() => onToggleView('dashboard')}
-            className={`py-1.5 px-3 rounded-lg font-bold transition-all ${
-              activeView === 'dashboard'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            Analytics Dashboard
-          </button>
+        {/* Center: View Switcher (Launcher Grid vs Analytics Dashboard) + Universal Back Button */}
+        <div className="flex items-center gap-2">
+          {activeView !== 'launcher' && (
+            <button
+              onClick={() => onToggleView('launcher')}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-blue-700/70 to-indigo-700/70 hover:from-blue-600 hover:to-indigo-600 border border-blue-400/50 text-white text-xs font-bold transition-all shadow-md shadow-blue-900/30 cursor-pointer"
+              title="Go Back to All Modules Grid"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Modules</span>
+            </button>
+          )}
+
+          <div className="hidden md:flex items-center bg-[#101d42] border border-[#1e3575] rounded-xl p-1 text-xs">
+            <button
+              onClick={() => onToggleView('launcher')}
+              className={`py-1.5 px-3 rounded-lg font-bold transition-all ${
+                activeView === 'launcher'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Module Grid
+            </button>
+            <button
+              onClick={() => onToggleView('dashboard')}
+              className={`py-1.5 px-3 rounded-lg font-bold transition-all ${
+                activeView === 'dashboard'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Analytics Dashboard
+            </button>
+          </div>
         </div>
 
         {/* Right: Actions */}

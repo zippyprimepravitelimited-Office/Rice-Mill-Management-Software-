@@ -14,7 +14,8 @@ import {
   Layers,
   Scale,
   RefreshCw,
-  Plus
+  Plus,
+  ArrowLeft
 } from 'lucide-react';
 import { api } from '../services/api';
 import { DashboardMetrics, ModuleItem } from '../types';
@@ -86,31 +87,42 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
     <div className="w-full max-w-7xl mx-auto py-6 px-4 space-y-6">
       {/* Top Banner: Navigation back to Grid & Quick Actions */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#0a1435]/80 p-4 rounded-2xl border border-blue-500/20">
-        <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-xl font-bold text-white">Executive Operations Dashboard</h2>
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">
-              LIVE API
-            </span>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={onBackToGrid}
+            className="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700/80 transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+            title="Go Back to Module Launcher Grid"
+          >
+            <ArrowLeft className="w-4 h-4 text-blue-400" />
+            <span className="text-xs font-bold">Back</span>
+          </button>
+          <div>
+            <div className="flex items-center gap-2">
+              <h2 className="text-xl font-bold text-white">Executive Operations Dashboard</h2>
+              <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">
+                LIVE API
+              </span>
+            </div>
+            <p className="text-xs text-slate-400 mt-0.5">
+              Real-time procurement, inventory segregation, milling yields & ledger outstandings
+            </p>
           </div>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Real-time procurement, inventory segregation, milling yields & ledger outstandings
-          </p>
         </div>
 
         <div className="flex items-center gap-2">
           <button
             onClick={loadData}
-            className="p-2 rounded-xl bg-[#101d42] border border-[#1e3575] text-slate-300 hover:text-white transition-colors"
+            className="p-2 rounded-xl bg-[#101d42] border border-[#1e3575] text-slate-300 hover:text-white transition-colors cursor-pointer"
             title="Refresh Data"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
           <button
             onClick={onBackToGrid}
-            className="py-2 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 text-white text-xs font-bold transition-all shadow-md shadow-blue-600/30"
+            className="py-2 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 text-white text-xs font-bold transition-all shadow-md shadow-blue-600/30 cursor-pointer flex items-center gap-1.5"
           >
-            ← View Module Launcher Grid
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Module Grid</span>
           </button>
         </div>
       </div>

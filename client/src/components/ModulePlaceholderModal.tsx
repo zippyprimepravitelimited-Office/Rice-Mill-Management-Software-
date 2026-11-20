@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Calendar, Layers, ShieldCheck, Database, FileText } from 'lucide-react';
+import { X, Calendar, Layers, ShieldCheck, Database, FileText, ArrowLeft } from 'lucide-react';
 import { ModuleItem } from '../types';
 
 interface ModulePlaceholderModalProps {
@@ -16,13 +16,25 @@ export const ModulePlaceholderModal: React.FC<ModulePlaceholderModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
       <div className="relative w-full max-w-lg bg-[#0a1432] border border-blue-500/30 rounded-2xl shadow-2xl overflow-hidden p-6">
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
-        >
-          <X className="w-5 h-5" />
-        </button>
+        {/* Top Navigation */}
+        <div className="flex items-center justify-between mb-4">
+          <button
+            onClick={onClose}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 text-xs font-semibold transition-colors cursor-pointer"
+            title="Go Back to Module Grid"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-blue-400" />
+            <span>Back</span>
+          </button>
+          
+          <button
+            onClick={onClose}
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            title="Close"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
 
         {/* Header */}
         <div className="flex items-center gap-3.5 mb-4">
@@ -77,10 +89,17 @@ export const ModulePlaceholderModal: React.FC<ModulePlaceholderModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="mt-6 flex justify-end">
+        <div className="mt-6 flex items-center justify-between gap-3 pt-3 border-t border-slate-800">
           <button
             onClick={onClose}
-            className="py-2 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-md shadow-blue-600/30"
+            className="py-2 px-4 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Modules</span>
+          </button>
+          <button
+            onClick={onClose}
+            className="py-2 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-md shadow-blue-600/30 cursor-pointer"
           >
             Understood
           </button>

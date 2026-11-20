@@ -52,6 +52,33 @@ export function App() {
     initSession();
   }, []);
 
+  // Listen to browser Back button & device gesture
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      if (selectedModule) {
+        setSelectedModule(null);
+        return;
+      }
+      if (isOnboardingOpen) {
+        setIsOnboardingOpen(false);
+        return;
+      }
+      if (event.state) {
+        if (event.state.screen) setCurrentScreen(event.state.screen);
+        if (event.state.view) setActiveView(event.state.view);
+      } else {
+        if (activeView !== 'launcher') {
+          setActiveView('launcher');
+        } else if (currentScreen === 'login') {
+          setCurrentScreen('welcome');
+        }
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [selectedModule, isOnboardingOpen, currentScreen, activeView]);
+
   const handleLoginSuccess = async (authData: any) => {
     setCurrentUser(authData.user);
     setCurrentCompany(authData.company);
@@ -62,23 +89,36 @@ export function App() {
       console.error(e);
     }
     setCurrentScreen('authenticated');
+    setActiveView('launcher');
     setIsOnboardingOpen(false);
+    window.history.pushState({ screen: 'authenticated', view: 'launcher' }, '');
   };
 
   const handleSelectModule = (mod: ModuleItem) => {
     if (mod.id === 'dashboard') {
       setActiveView('dashboard');
+      window.history.pushState({ screen: 'authenticated', view: 'dashboard' }, '');
     } else if (mod.id === 'farmers-suppliers') {
       setActiveView('farmers-suppliers');
+      window.history.pushState({ screen: 'authenticated', view: 'farmers-suppliers' }, '');
     } else if (mod.id === 'customers') {
       setActiveView('customers');
+      window.history.pushState({ screen: 'authenticated', view: 'customers' }, '');
     } else if (mod.id === 'weighbridge') {
       setActiveView('weighbridge');
+      window.history.pushState({ screen: 'authenticated', view: 'weighbridge' }, '');
     } else if (mod.id === 'paddy-purchase') {
       setActiveView('paddy-purchase');
+      window.history.pushState({ screen: 'authenticated', view: 'paddy-purchase' }, '');
     } else {
       setSelectedModule(mod);
+      window.history.pushState({ screen: 'authenticated', view: activeView, modal: mod.id }, '');
     }
+  };
+
+  const handleToggleView = (view: string) => {
+    setActiveView(view);
+    window.history.pushState({ screen: 'authenticated', view }, '');
   };
 
   const handleLogout = async () => {
@@ -91,6 +131,7 @@ export function App() {
     setCurrentUser(null);
     setCurrentCompany(null);
     setCurrentScreen('login');
+    window.history.pushState({ screen: 'login' }, '');
   };
 
   if (initializing) {
@@ -109,8 +150,14 @@ export function App() {
       {/* 1. Welcome Screen (Matches Reference Page 1) */}
       {currentScreen === 'welcome' && (
         <WelcomeScreen
-          onGetStarted={() => setCurrentScreen('login')}
-          onOpenOnboarding={() => setIsOnboardingOpen(true)}
+          onGetStarted={() => {
+            setCurrentScreen('login');
+            window.history.pushState({ screen: 'login' }, '');
+          }}
+          onOpenOnboarding={() => {
+            setIsOnboardingOpen(true);
+            window.history.pushState({ modal: 'onboarding' }, '');
+          }}
         />
       )}
 
@@ -118,8 +165,14 @@ export function App() {
       {currentScreen === 'login' && (
         <LoginScreen
           onLoginSuccess={handleLoginSuccess}
-          onBackToWelcome={() => setCurrentScreen('welcome')}
-          onOpenOnboarding={() => setIsOnboardingOpen(true)}
+          onBackToWelcome={() => {
+            setCurrentScreen('welcome');
+            window.history.pushState({ screen: 'welcome' }, '');
+          }}
+          onOpenOnboarding={() => {
+            setIsOnboardingOpen(true);
+            window.history.pushState({ modal: 'onboarding' }, '');
+          }}
         />
       )}
 
@@ -130,7 +183,7 @@ export function App() {
             user={currentUser}
             company={currentCompany}
             activeView={activeView}
-            onToggleView={setActiveView}
+            onToggleView={handleToggleView}
             onLogout={handleLogout}
           />
 
@@ -139,12 +192,12 @@ export function App() {
               <ModuleLauncher
                 modules={modules}
                 onSelectModule={handleSelectModule}
-                onOpenDashboard={() => setActiveView('dashboard')}
+                onOpenDashboard={() => handleToggleView('dashboard')}
               />
             )}
             {activeView === 'dashboard' && (
               <ExecutiveDashboard
-                onBackToGrid={() => setActiveView('launcher')}
+                onBackToGrid={() => handleToggleView('launcher')}
                 onLaunchModule={(name) => {
                   const found = modules.find(
                     (m) =>
@@ -154,22 +207,22 @@ export function App() {
                   if (found) {
                     handleSelectModule(found);
                   } else {
-                    setActiveView('launcher');
+                    handleToggleView('launcher');
                   }
                 }}
               />
             )}
             {activeView === 'farmers-suppliers' && (
-              <FarmersSuppliersModule onBack={() => setActiveView('launcher')} />
+              <FarmersSuppliersModule onBack={() => handleToggleView('launcher')} />
             )}
             {activeView === 'customers' && (
-              <CustomersModule onBack={() => setActiveView('launcher')} />
+              <CustomersModule onBack={() => handleToggleView('launcher')} />
             )}
             {activeView === 'weighbridge' && (
-              <WeighbridgeModule onBack={() => setActiveView('launcher')} />
+              <WeighbridgeModule onBack={() => handleToggleView('launcher')} />
             )}
             {activeView === 'paddy-purchase' && (
-              <PaddyPurchaseModule onBack={() => setActiveView('launcher')} />
+              <PaddyPurchaseModule onBack={() => handleToggleView('launcher')} />
             )}
           </main>
         </>

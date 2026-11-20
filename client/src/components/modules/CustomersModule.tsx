@@ -129,10 +129,11 @@ export const CustomersModule: React.FC<CustomersModuleProps> = ({ onBack }) => {
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
-            className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 transition-colors"
-            title="Back to Launcher"
+            className="py-2 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700/80 transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+            title="Go Back to Module Launcher Grid"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-4 h-4 text-blue-400" />
+            <span className="text-xs font-bold">Back</span>
           </button>
           <div>
             <div className="flex items-center gap-2">
@@ -496,12 +497,24 @@ export const CustomersModule: React.FC<CustomersModuleProps> = ({ onBack }) => {
                 <Receipt className="w-5 h-5 text-blue-400" />
                 <h3 className="text-lg font-bold text-white">Customer Statement & Ledger</h3>
               </div>
-              <button
-                onClick={() => setSelectedCustomerId(null)}
-                className="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCustomerId(null)}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 text-xs font-semibold transition-colors cursor-pointer"
+                  title="Back to Customer List"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 text-blue-400" />
+                  <span>Back</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCustomerId(null)}
+                  className="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
             {detailLoading || !customerDetail ? (
@@ -619,9 +632,10 @@ export const CustomersModule: React.FC<CustomersModuleProps> = ({ onBack }) => {
                 <div className="flex justify-end pt-2">
                   <button
                     onClick={() => setSelectedCustomerId(null)}
-                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold"
+                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs flex items-center gap-1.5 cursor-pointer shadow-sm"
                   >
-                    Close
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Back to Customer List</span>
                   </button>
                 </div>
               </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Building, Check, Loader2, AlertCircle, Warehouse, Sparkles, ShieldCheck, FileText } from 'lucide-react';
+import { X, Building, Check, Loader2, AlertCircle, Warehouse, Sparkles, ShieldCheck, FileText, ArrowLeft } from 'lucide-react';
 import { api, setAuthToken } from '../services/api';
 import { AuthResponse } from '../types';
 
@@ -111,12 +111,25 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
               </p>
             </div>
           </div>
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white border border-white/10 text-xs font-semibold transition-colors cursor-pointer"
+              title="Go Back"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              title="Close"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* Security & Buyer Protection Callout */}
@@ -386,9 +399,10 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="py-2.5 px-5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs font-semibold transition-colors cursor-pointer"
+              className="py-2.5 px-5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              Cancel
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back / Cancel</span>
             </button>
             <button
               type="submit"
