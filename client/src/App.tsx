@@ -70,7 +70,7 @@ export function App() {
     initSession();
   }, []);
 
-  // Listen to browser Back button & device gesture
+  // Listen to browser Back button & device gesture safely
   useEffect(() => {
     const handlePopState = (event: PopStateEvent) => {
       if (selectedModule) {
@@ -81,16 +81,26 @@ export function App() {
         setIsOnboardingOpen(false);
         return;
       }
-      if (event.state) {
-        if (event.state.screen) setCurrentScreen(event.state.screen);
-        if (event.state.view) setActiveView(event.state.view);
-      } else {
-        if (activeView !== 'launcher') {
+
+      // If user is inside authenticated dashboard:
+      if (currentScreen === 'authenticated') {
+        // If viewing an individual module, return to the module launcher grid
+        if (event.state && event.state.view && event.state.view !== 'launcher') {
+          setActiveView(event.state.view);
+        } else {
           setActiveView('launcher');
-        } else if (currentScreen === 'authenticated') {
-          setCurrentScreen('mill-setup');
-        } else if (currentScreen === 'mill-setup') {
-          setCurrentScreen('login');
+        }
+        // Strict Protection: Never exit authenticated dashboard on scroll/swipe gestures!
+        window.history.pushState({ screen: 'authenticated', view: 'launcher' }, '');
+        return;
+      }
+
+      // For pre-login navigation
+      if (event.state && event.state.screen) {
+        setCurrentScreen(event.state.screen);
+      } else {
+        if (currentScreen === 'mill-setup') {
+          // Stay on setup; only exit if explicit button clicked
         } else if (currentScreen === 'login') {
           setCurrentScreen('welcome');
         }

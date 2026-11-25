@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   Users,
   Briefcase,
@@ -77,8 +77,42 @@ export const ModuleLauncher: React.FC<ModuleLauncherProps> = ({
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
 
+  // Touch scroll-safety refs to prevent accidental clicks while scrolling on touchscreens
+  const touchStartY = useRef<number>(0);
+  const touchStartX = useRef<number>(0);
+  const isScrollingRef = useRef<boolean>(false);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartY.current = e.touches[0].clientY;
+    touchStartX.current = e.touches[0].clientX;
+    isScrollingRef.current = false;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    const deltaY = Math.abs(e.touches[0].clientY - touchStartY.current);
+    const deltaX = Math.abs(e.touches[0].clientX - touchStartX.current);
+    // If movement is more than 6 pixels, user is scrolling, not tapping!
+    if (deltaY > 6 || deltaX > 6) {
+      isScrollingRef.current = true;
+    }
+  };
+
+  const handleCardClick = (mod: ModuleItem) => {
+    // If user was scrolling, ignore the click!
+    if (isScrollingRef.current) {
+      isScrollingRef.current = false;
+      return;
+    }
+
+    if (mod.id === 'dashboard') {
+      onOpenDashboard();
+    } else {
+      onSelectModule(mod);
+    }
+  };
+
   const getSmallIcon = (iconName: string) => {
-    const props = { className: 'w-4 h-4 text-cyan-300' };
+    const props = { className: 'w-3 h-3 sm:w-3.5 sm:h-3.5 text-cyan-300' };
     switch (iconName) {
       case 'Users': return <Users {...props} />;
       case 'Briefcase': return <Briefcase {...props} />;
@@ -116,118 +150,113 @@ export const ModuleLauncher: React.FC<ModuleLauncherProps> = ({
   });
 
   return (
-    <div className="w-full max-w-7xl mx-auto py-6 px-3 sm:px-6">
+    <div className="w-full max-w-7xl mx-auto py-4 sm:py-6 px-3 sm:px-6 select-none">
       {/* Top Banner & Header */}
-      <div className="text-center mb-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-xs font-semibold mb-2 shadow-inner">
-          <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+      <div className="text-center mb-5">
+        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-[11px] font-semibold mb-1.5 shadow-inner">
+          <Sparkles className="w-3 h-3 text-cyan-400" />
           <span>Real-Life Operational Workflows • All 16 Modules Active</span>
         </div>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-200 to-emerald-400 tracking-wide drop-shadow-[0_2px_12px_rgba(56,189,248,0.35)]">
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-200 to-emerald-400 tracking-wide drop-shadow-[0_2px_10px_rgba(56,189,248,0.3)]">
           Rice Mill Operational Dashboard
         </h2>
-        <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl mx-auto">
-          Select any real-world operational facility or unit to launch live enterprise milling, procurement, laboratory, or dispatch workflows.
+        <p className="text-[11px] sm:text-xs text-slate-300 mt-1 max-w-xl mx-auto">
+          Tap any facility or operational unit to launch live enterprise milling, procurement, laboratory, or dispatch workflows.
         </p>
       </div>
 
-      {/* Filter and Search Bar */}
-      <div className="mb-6 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-900/80 p-3 rounded-2xl border border-slate-800 shadow-lg backdrop-blur-md">
+      {/* Filter and Search Bar - Compact & Non-Intrusive */}
+      <div className="mb-4 sm:mb-5 flex flex-col sm:flex-row items-center justify-between gap-2.5 bg-slate-900/80 p-2 sm:p-2.5 rounded-xl border border-slate-800 shadow-md backdrop-blur-md">
         {/* Search Input */}
-        <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+        <div className="relative w-full sm:w-64">
+          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Search operational modules..."
+            placeholder="Search operational units..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-slate-950/80 border border-slate-700/60 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50"
+            className="w-full pl-8 pr-2.5 py-1 text-xs rounded-lg bg-slate-950/80 border border-slate-700/60 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500/50"
           />
         </div>
 
         {/* Category Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
-          <Filter className="w-3.5 h-3.5 text-slate-500 hidden sm:block mr-1" />
+        <div className="flex items-center gap-1 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
+          <Filter className="w-3 h-3 text-slate-500 hidden sm:block mr-1" />
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-all ${
+              className={`px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition-all ${
                 selectedCategory === cat
-                  ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 font-bold'
+                  ? 'bg-cyan-500 text-slate-950 shadow-sm font-bold'
                   : 'bg-slate-800/60 text-slate-400 hover:text-slate-200 hover:bg-slate-800'
               }`}
             >
-              {cat === 'ALL' ? 'All Units (16)' : cat}
+              {cat === 'ALL' ? 'All (16)' : cat}
             </button>
           ))}
         </div>
       </div>
 
-      {/* Real-Life Visual Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+      {/* Compact Real-Life Visual Cards Grid (2 cols on mobile, 3 on tablet, 4 on desktop) */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4">
         {filteredModules.map((mod) => (
           <div
             key={mod.id}
-            onClick={() => {
-              if (mod.id === 'dashboard') {
-                onOpenDashboard();
-              } else {
-                onSelectModule(mod);
-              }
-            }}
-            className="group relative flex flex-col bg-slate-900/90 rounded-2xl overflow-hidden border border-slate-800 hover:border-cyan-400/80 shadow-md hover:shadow-2xl hover:shadow-cyan-500/20 transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer text-left"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onClick={() => handleCardClick(mod)}
+            className="group relative flex flex-col bg-slate-900/90 rounded-xl sm:rounded-2xl overflow-hidden border border-slate-800 hover:border-cyan-400/80 shadow-sm hover:shadow-xl hover:shadow-cyan-500/15 transition-all duration-200 transform hover:-translate-y-1 active:translate-y-0 cursor-pointer text-left"
           >
-            {/* Real-Life Image Header with Ambient Gradient */}
-            <div className="relative w-full h-36 sm:h-40 md:h-44 overflow-hidden bg-slate-950">
+            {/* Compact Real-Life Photo Container */}
+            <div className="relative w-full h-24 sm:h-28 md:h-32 overflow-hidden bg-slate-950">
               <img
                 src={`/modules/${mod.id}.jpg`}
                 alt={mod.title}
-                className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
+                className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-out"
                 loading="lazy"
                 onError={(e) => {
                   e.currentTarget.src = MODULE_FALLBACK_IMAGES[mod.id] || '/rice-hero.jpg';
                 }}
               />
               
-              {/* Subtle Vignette & Gradient Overlays */}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-black/20" />
-              <div className="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-t-2xl" />
+              {/* Subtle Ambient Gradient Overlays */}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/25 to-black/10" />
 
               {/* Category Pill with Icon */}
-              <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/80 backdrop-blur-md border border-white/15 text-white shadow-lg">
+              <div className="absolute top-1.5 left-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-950/80 backdrop-blur-md border border-white/10 text-white shadow">
                 {getSmallIcon(mod.icon)}
-                <span className="text-[10px] font-bold text-cyan-300 tracking-wide uppercase">
-                  {mod.category || 'Operations'}
+                <span className="text-[8px] sm:text-[9px] font-bold text-cyan-300 tracking-wider uppercase">
+                  {mod.category || 'Unit'}
                 </span>
               </div>
 
-              {/* Status Badge: Active with Pulsing Dot */}
-              <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-emerald-600/90 backdrop-blur-md text-[10px] font-bold text-white shadow-lg flex items-center gap-1 border border-emerald-400/50">
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+              {/* Status Badge: Active */}
+              <div className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-emerald-600/90 backdrop-blur-md text-[8px] sm:text-[9px] font-bold text-white shadow flex items-center gap-0.5 border border-emerald-400/40">
+                <span className="w-1 h-1 rounded-full bg-white animate-pulse" />
                 Active
               </div>
             </div>
 
-            {/* Content Details Area */}
-            <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between bg-gradient-to-b from-slate-900 to-slate-950">
+            {/* Compact Content Body */}
+            <div className="p-2 sm:p-2.5 flex-1 flex flex-col justify-between bg-gradient-to-b from-slate-900 to-slate-950">
               <div>
-                <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-1">
+                <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-1 leading-snug">
                   {mod.title}
                 </h3>
-                <p className="mt-1 text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                <p className="mt-0.5 text-[9px] sm:text-[10px] text-slate-400 line-clamp-1 leading-tight">
                   {MODULE_TAGLINES[mod.id] || mod.description}
                 </p>
               </div>
 
-              {/* Bottom Interactive Launch Bar */}
-              <div className="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                <span className="text-[11px] font-medium text-slate-300 group-hover:text-cyan-400 transition-colors flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Launch Module</span>
+              {/* Bottom Interactive Launch Row */}
+              <div className="mt-2 pt-1 border-t border-slate-800/80 flex items-center justify-between text-[9px] sm:text-[10px]">
+                <span className="font-semibold text-slate-300 group-hover:text-cyan-400 transition-colors flex items-center gap-1">
+                  <CheckCircle2 className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-emerald-400" />
+                  <span>Launch</span>
                 </span>
-                <div className="w-6 h-6 rounded-lg bg-slate-800 group-hover:bg-cyan-500/20 flex items-center justify-center transition-colors">
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-cyan-300 transform group-hover:translate-x-0.5 transition-all" />
+                <div className="w-4 h-4 sm:w-5 sm:h-5 rounded bg-slate-800 group-hover:bg-cyan-500/20 flex items-center justify-center transition-colors">
+                  <ArrowRight className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-slate-400 group-hover:text-cyan-300 transform group-hover:translate-x-0.5 transition-all" />
                 </div>
               </div>
             </div>
@@ -236,11 +265,11 @@ export const ModuleLauncher: React.FC<ModuleLauncherProps> = ({
       </div>
 
       {filteredModules.length === 0 && (
-        <div className="text-center py-12 bg-slate-900/40 rounded-2xl border border-slate-800 mt-4">
-          <p className="text-sm text-slate-400">No matching operational units found for &quot;{searchTerm}&quot;</p>
+        <div className="text-center py-8 bg-slate-900/40 rounded-xl border border-slate-800 mt-3">
+          <p className="text-xs text-slate-400">No matching operational units found for &quot;{searchTerm}&quot;</p>
           <button
             onClick={() => { setSearchTerm(''); setSelectedCategory('ALL'); }}
-            className="mt-2 text-xs text-cyan-400 hover:underline"
+            className="mt-1.5 text-xs text-cyan-400 hover:underline"
           >
             Clear filters
           </button>
