@@ -82,11 +82,14 @@ foreach ($homeSections as $sKey => $sec) {
 
     <div class="sidebar-footer">
       <div style="font-weight:700;color:#e2e8f0;margin-bottom:2px"><?= Formatter::e($authUser['full_name'] ?? 'Mill Admin') ?></div>
-      <div style="font-size:11px;color:#94a3b8;margin-bottom:8px"><?= Formatter::e($authUser['role'] ?? 'OWNER') ?> &bull; PHP 8.2</div>
-      <form method="POST" action="/logout" style="margin:0">
-        <input type="hidden" name="_csrf_token" value="<?= Formatter::e($csrfToken ?? '') ?>" />
-        <button type="submit" class="btn btn-secondary btn-sm" style="width:100%;background:#1e293b;border-color:#334155;color:#f8fafc">Logout</button>
-      </form>
+      <div style="font-size:11px;color:#94a3b8;margin-bottom:8px"><?= Formatter::e($authUser['role'] ?? 'OWNER') ?> &bull; RiceFlow ERP</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <a href="/modules/settings" class="btn btn-secondary btn-sm" style="width:100%;text-decoration:none;<?= $currentModule === 'settings' ? 'background:#059669;border-color:#059669;color:#ffffff' : 'background:#1e293b;border-color:#334155;color:#e2e8f0' ?>">Mill Profile &amp; Settings</a>
+        <form method="POST" action="/logout" style="margin:0">
+          <input type="hidden" name="_csrf_token" value="<?= Formatter::e($csrfToken ?? '') ?>" />
+          <button type="submit" class="btn btn-secondary btn-sm" style="width:100%;background:#1e293b;border-color:#334155;color:#f8fafc">Sign Out</button>
+        </form>
+      </div>
     </div>
   </aside>
 
@@ -108,13 +111,48 @@ foreach ($homeSections as $sKey => $sec) {
         <?php endif; ?>
       </div>
 
+      <?php
+        $ownerName = trim((string) ($authUser['full_name'] ?? 'Owner'));
+        $parts = preg_split('/\s+/', $ownerName) ?: ['Owner'];
+        $initials = strtoupper(substr($parts[0], 0, 1) . (isset($parts[1]) ? substr($parts[1], 0, 1) : substr($parts[0], 1, 1)));
+      ?>
       <div class="topbar-right">
-        <a href="/?view=charts" class="btn btn-secondary btn-sm no-print" style="display:inline-flex">Summary</a>
-        <a href="/modules/finance" class="btn btn-secondary btn-sm no-print" style="display:inline-flex">Books</a>
-        <form method="POST" action="/logout" style="margin:0">
-          <input type="hidden" name="_csrf_token" value="<?= Formatter::e($csrfToken ?? '') ?>" />
-          <button type="submit" class="btn btn-secondary btn-sm">Logout</button>
-        </form>
+        <a href="/?view=charts" class="btn btn-secondary btn-sm no-print topbar-quick-link">Summary</a>
+        <a href="/modules/finance" class="btn btn-secondary btn-sm no-print topbar-quick-link">Books</a>
+
+        <div class="profile-menu-wrap no-print" id="profile-menu-wrap">
+          <button type="button" class="profile-trigger <?= $currentModule === 'settings' ? 'active' : '' ?>" id="profile-menu-btn" aria-haspopup="true" aria-expanded="false" onclick="RiceMill.toggleProfileMenu()">
+            <span class="profile-avatar"><?= Formatter::e($initials ?: 'RF') ?></span>
+            <span class="profile-label"><?= Formatter::e($parts[0]) ?></span>
+            <span class="profile-caret">&#9662;</span>
+          </button>
+
+          <div class="profile-dropdown" id="profile-menu-dropdown" role="menu">
+            <div class="profile-dd-head">
+              <div class="profile-dd-name"><?= Formatter::e($ownerName) ?></div>
+              <div class="profile-dd-sub"><?= Formatter::e($authUser['email'] ?? '') ?></div>
+              <div class="profile-dd-mill"><?= Formatter::e($companyName) ?></div>
+            </div>
+            <div class="profile-dd-sep"></div>
+            <a href="/modules/settings" class="profile-dd-item" role="menuitem">
+              <div>
+                <div style="font-weight:700;color:#0f172a">System &amp; Mill Profile Settings</div>
+                <div style="font-size:11px;color:#64748b">Mill identity, GSTIN, optional license &amp; MSP</div>
+              </div>
+            </a>
+            <a href="/?view=charts" class="profile-dd-item" role="menuitem">
+              <span>Summary &amp; Charts</span>
+            </a>
+            <a href="/modules/finance" class="profile-dd-item" role="menuitem">
+              <span>Accounts &amp; Books</span>
+            </a>
+            <div class="profile-dd-sep"></div>
+            <form method="POST" action="/logout" style="margin:0">
+              <input type="hidden" name="_csrf_token" value="<?= Formatter::e($csrfToken ?? '') ?>" />
+              <button type="submit" class="profile-dd-item profile-dd-logout" role="menuitem">Sign Out</button>
+            </form>
+          </div>
+        </div>
       </div>
     </header>
 

@@ -20,7 +20,6 @@ $kpis = $summary['kpis'] ?? [];
   <div style="display:flex;flex-wrap:wrap;gap:8px">
     <a href="/?view=charts" class="btn btn-primary btn-sm">Summary &amp; Charts</a>
     <a href="/modules/finance" class="btn btn-secondary btn-sm">Accounts &amp; Books</a>
-    <a href="/modules/settings" class="btn btn-secondary btn-sm">Mill Settings</a>
   </div>
 </div>
 

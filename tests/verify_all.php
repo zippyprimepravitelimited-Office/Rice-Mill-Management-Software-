@@ -257,11 +257,13 @@ if ($ready) {
     $revisitLock = httpReq("{$baseUrl}/onboarding/mill", 'GET', null, [], $cookieFile);
     check($revisitLock['code'] === 302 && $revisitLock['location'] === '/', 'Single-mill lock blocks re-opening mill creation once confirmed');
 
-    // Verify Home Page 16 Horizontal Boxes
+    // Verify Home Page 16 Horizontal Boxes AND Top-Right Profile Account Menu owning /modules/settings
     $homePage = httpReq("{$baseUrl}/", 'GET', null, [], $cookieFile);
     $tileCount = preg_match_all('/class="module-tile\s+sec-/', $homePage['body']);
     $secCount = preg_match_all('/class="module-hub-section"/', $homePage['body']);
     check($homePage['code'] === 200 && $secCount === 4 && $tileCount === 16, "Home Workspace renders 4 sections & 16 compact boxes (got sections={$secCount}, tiles={$tileCount})");
+    check(str_contains($homePage['body'], 'id="profile-menu-dropdown"') && str_contains($homePage['body'], 'System &amp; Mill Profile Settings'), 'Top-right Profile Account dropdown includes Mill Profile & Settings');
+    check(!str_contains($homePage['body'], 'Mill identity, FSSAI, GSTIN &amp; MSP config'), 'Settings card moved out of bottom module grid into top-right Profile Account');
     check(str_contains($homePage['body'], 'Sri Mahalaxmi Agro Rice Mill'), 'Workspace header displays buyer registered Mill Name');
     $csrf = extractCsrf($homePage['body']);
 

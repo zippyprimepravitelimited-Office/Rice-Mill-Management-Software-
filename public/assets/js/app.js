@@ -1,4 +1,4 @@
-/* Rice Mill Management Software — PHP Frontend Helper */
+/* RiceFlow ERP Core Client Runtime — CSRF API, Modals, Profile Dropdown, Sidebar & Touch Safety */
 window.RiceMill = (() => {
   const csrfMeta = document.querySelector('meta[name="csrf-token"]');
   const csrfToken = csrfMeta ? csrfMeta.getAttribute('content') : '';
@@ -57,6 +57,15 @@ window.RiceMill = (() => {
     bd.classList.toggle('open', shouldOpen);
   }
 
+  function toggleProfileMenu(force) {
+    const dd = document.getElementById('profile-menu-dropdown');
+    const btn = document.getElementById('profile-menu-btn');
+    if (!dd || !btn) return;
+    const shouldOpen = typeof force === 'boolean' ? force : !dd.classList.contains('open');
+    dd.classList.toggle('open', shouldOpen);
+    btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+  }
+
   function initTouchScrollGuard() {
     let startY = 0;
     let startX = 0;
@@ -88,7 +97,19 @@ window.RiceMill = (() => {
     initTouchScrollGuard();
     const bd = document.getElementById('mobile-backdrop');
     if (bd) bd.addEventListener('click', () => toggleSidebar(false));
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('profile-menu-wrap');
+      if (wrap && !wrap.contains(e.target)) {
+        toggleProfileMenu(false);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        toggleProfileMenu(false);
+      }
+    });
   });
 
-  return { api, showToast, openModal, closeModal, toggleSidebar };
+  return { api, showToast, openModal, closeModal, toggleSidebar, toggleProfileMenu };
 })();
