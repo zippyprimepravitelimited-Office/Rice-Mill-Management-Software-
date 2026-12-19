@@ -199,32 +199,35 @@ if ($ready) {
     check($loginPost['code'] === 302 && $loginPost['location'] === '/onboarding/mill', 'Post-login redirects buyer to Step 1 /onboarding/mill');
 
     $createPage = httpReq("{$baseUrl}/onboarding/mill", 'GET', null, [], $cookieFile);
-    check($createPage['code'] === 200 && str_contains($createPage['body'], 'Andhra Pradesh') && str_contains($createPage['body'], 'Punjab'), 'Step 1 Create Mill lists Pan-India States');
+    check(
+        $createPage['code'] === 200
+            && str_contains($createPage['body'], 'GST Number / GSTIN')
+            && str_contains($createPage['body'], 'Mill License Number')
+            && !str_contains($createPage['body'], 'FSSAI License')
+            && !str_contains($createPage['body'], 'Capacity (TPH)'),
+        'Step 1 Create Mill renders streamlined form (GST + Optional License only)'
+    );
     $csrf = extractCsrf($createPage['body']);
 
-    // Submit Step 1 -> redirects to Step 2 Preview
+    // Submit Step 1 WITHOUT optional license_number, FSSAI, PAN, Short Code, or Capacity TPH -> redirects to Step 2 Preview
     $millPost = httpReq("{$baseUrl}/onboarding/mill", 'POST', [
         '_csrf_token' => $csrf,
         'name' => 'Sri Mahalaxmi Rice Industries',
-        'code' => 'SMRI01',
         'owner_name' => 'Narasimha Rao',
         'phone' => '9848055112',
         'state' => 'Telangana',
         'district' => 'Suryapet',
         'address' => 'Plot 9, Rice Industrial Belt',
-        'fssai_number' => '13626015000777',
-        'license_number' => 'TS-SRP-RM-2026-302',
         'gstin' => '36AABCS9988M1Z2',
-        'pan_no' => 'AABCS9988M',
-        'capacity_tph' => '10',
+        'license_number' => '',
     ], [], $cookieFile);
-    check($millPost['code'] === 302 && $millPost['location'] === '/onboarding/preview', 'Step 1 Create Mill redirects to Step 2 /onboarding/preview');
+    check($millPost['code'] === 302 && $millPost['location'] === '/onboarding/preview', 'Step 1 Create Mill succeeds without optional license/FSSAI/TPH and redirects to /onboarding/preview');
 
     $previewPage = httpReq("{$baseUrl}/onboarding/preview", 'GET', null, [], $cookieFile);
-    check($previewPage['code'] === 200 && str_contains($previewPage['body'], 'Sri Mahalaxmi Rice Industries'), 'Step 2 Preview renders created Rice Mill details');
+    check($previewPage['code'] === 200 && str_contains($previewPage['body'], 'Sri Mahalaxmi Rice Industries') && str_contains($previewPage['body'], '36AABCS9988M1Z2'), 'Step 2 Preview renders created Rice Mill details');
     $csrf = extractCsrf($previewPage['body']);
 
-    // Test Inline Edit on Preview
+    // Test Inline Edit on Preview (adding optional license number & updated name)
     $editPost = httpReq("{$baseUrl}/onboarding/update", 'POST', [
         '_csrf_token' => $csrf,
         'name' => 'Sri Mahalaxmi Agro Rice Mill',
@@ -233,15 +236,13 @@ if ($ready) {
         'state' => 'Telangana',
         'district' => 'Suryapet',
         'address' => 'Plot 9, Suryapet Industrial Belt',
-        'fssai_number' => '13626015000777',
-        'license_number' => 'TS-SRP-RM-2026-302',
         'gstin' => '36AABCS9988M1Z2',
-        'capacity_tph' => '12',
+        'license_number' => 'TS-SRP-OPT-302',
     ], [], $cookieFile);
     check($editPost['code'] === 302 && $editPost['location'] === '/onboarding/preview', 'Inline Edit updates mill details and stays on Preview');
 
     $previewAfter = httpReq("{$baseUrl}/onboarding/preview", 'GET', null, [], $cookieFile);
-    check(str_contains($previewAfter['body'], 'Sri Mahalaxmi Agro Rice Mill') && str_contains($previewAfter['body'], '12 TPH'), 'Updated Preview reflects edited mill values');
+    check(str_contains($previewAfter['body'], 'Sri Mahalaxmi Agro Rice Mill') && str_contains($previewAfter['body'], 'TS-SRP-OPT-302'), 'Updated Preview reflects edited mill values');
     $csrf = extractCsrf($previewAfter['body']);
 
     // Before Confirm: visiting / must block and redirect back to /onboarding/preview

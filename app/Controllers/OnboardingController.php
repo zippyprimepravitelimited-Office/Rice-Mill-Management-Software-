@@ -31,7 +31,7 @@ final class OnboardingController extends BaseController
         }
 
         Response::view('onboarding/create_mill', [
-            'pageTitle' => 'Register Rice Mill — Step 1',
+            'pageTitle' => 'Create Rice Mill Account — RiceFlow ERP',
             'authUser' => Auth::user(),
             'csrfToken' => Csrf::token(),
             'error' => Session::flash('error'),
@@ -54,30 +54,30 @@ final class OnboardingController extends BaseController
             Response::redirect(Auth::isMillConfirmed() ? '/' : '/onboarding/preview');
         }
 
+        $name = $request->string('name');
+        $owner = $request->string('owner_name') !== '' ? $request->string('owner_name') : $name;
+
         $data = [
-            'name' => $request->string('name'),
+            'name' => $name,
             'code' => strtoupper($request->string('code')),
-            'owner_name' => $request->string('owner_name'),
+            'owner_name' => $owner,
             'phone' => $request->string('phone'),
             'state' => $request->string('state', 'Telangana'),
             'district' => $request->string('district'),
             'address' => $request->string('address'),
-            'fssai_number' => $request->string('fssai_number'),
-            'license_number' => $request->string('license_number'),
             'gstin' => strtoupper($request->string('gstin')),
+            'license_number' => $request->string('license_number'),
+            'fssai_number' => $request->string('fssai_number'),
             'pan_no' => strtoupper($request->string('pan_no')),
-            'capacity_tph' => $request->float('capacity_tph', 6.0),
+            'capacity_tph' => $request->float('capacity_tph', 4.0),
         ];
 
         $errors = Validator::validate($data, [
             'name' => 'required|min:2',
-            'owner_name' => 'required|min:2',
             'phone' => 'required',
             'state' => 'required',
             'district' => 'required',
-            'address' => 'required|min:4',
-            'fssai_number' => 'required|fssai',
-            'license_number' => 'required|min:4',
+            'address' => 'required|min:3',
             'gstin' => 'gstin',
         ]);
 
@@ -144,7 +144,7 @@ final class OnboardingController extends BaseController
         }
 
         Response::view('onboarding/preview_mill', [
-            'pageTitle' => 'Preview Your Rice Mill Details — Step 2',
+            'pageTitle' => 'Preview Rice Mill Details — RiceFlow ERP',
             'authUser' => Auth::user(),
             'company' => Auth::activeCompany(),
             'csrfToken' => Csrf::token(),
@@ -164,28 +164,25 @@ final class OnboardingController extends BaseController
 
         $company = Auth::activeCompany();
         $tid = (int) $company['id'];
+        $name = $request->string('name');
 
         $fields = [
-            'name' => $request->string('name'),
-            'owner_name' => $request->string('owner_name'),
+            'name' => $name,
+            'owner_name' => $request->string('owner_name') !== '' ? $request->string('owner_name') : $name,
             'phone' => $request->string('phone'),
             'state' => $request->string('state', 'Telangana'),
             'district' => $request->string('district'),
             'address' => $request->string('address'),
-            'fssai_number' => $request->string('fssai_number'),
-            'license_number' => $request->string('license_number'),
             'gstin' => strtoupper($request->string('gstin')),
-            'capacity_tph' => $request->float('capacity_tph', 6.0),
+            'license_number' => $request->string('license_number'),
         ];
 
         $errors = Validator::validate($fields, [
             'name' => 'required|min:2',
-            'owner_name' => 'required',
             'phone' => 'required',
+            'state' => 'required',
             'district' => 'required',
-            'address' => 'required',
-            'fssai_number' => 'required',
-            'license_number' => 'required',
+            'address' => 'required|min:3',
             'gstin' => 'gstin',
         ]);
 
@@ -201,18 +198,17 @@ final class OnboardingController extends BaseController
         Database::transaction(static function () use ($fields, $tid): void {
             $now = date('Y-m-d H:i:s');
             Database::execute(
-                'UPDATE companies SET name = ?, owner_name = ?, phone = ?, state = ?, district = ?, address = ?, fssai_number = ?, license_number = ?, gstin = ?, capacity_tph = ?, updated_at = ? WHERE id = ?',
+                'UPDATE companies SET name = ?, owner_name = ?, phone = ?, state = ?, district = ?, address = ?, gstin = ?, license_number = ?, updated_at = ? WHERE id = ?',
                 [
                     $fields['name'], $fields['owner_name'], $fields['phone'], $fields['state'], $fields['district'],
-                    $fields['address'], $fields['fssai_number'], $fields['license_number'], $fields['gstin'],
-                    $fields['capacity_tph'], $now, $tid,
+                    $fields['address'], $fields['gstin'], $fields['license_number'], $now, $tid,
                 ]
             );
             Database::execute(
-                'UPDATE mill_system_configurations SET company_name = ?, state = ?, district = ?, address = ?, fssai_license = ?, factory_license = ?, gstin = ?, updated_at = ? WHERE tenant_id = ?',
+                'UPDATE mill_system_configurations SET company_name = ?, state = ?, district = ?, address = ?, factory_license = ?, gstin = ?, updated_at = ? WHERE tenant_id = ?',
                 [
                     $fields['name'], $fields['state'], $fields['district'], $fields['address'],
-                    $fields['fssai_number'], $fields['license_number'], $fields['gstin'], $now, $tid,
+                    $fields['license_number'], $fields['gstin'], $now, $tid,
                 ]
             );
         });
@@ -223,7 +219,7 @@ final class OnboardingController extends BaseController
         if ($request->isAjax()) {
             Response::success(['redirect' => '/onboarding/preview'], 'Mill details updated.');
         }
-        Session::flash('success', 'Rice Mill details updated. Review and click OK to enter Workspace.');
+        Session::flash('success', 'Rice Mill details updated. Review and click OK to enter Home Workspace.');
         Response::redirect('/onboarding/preview');
     }
 
