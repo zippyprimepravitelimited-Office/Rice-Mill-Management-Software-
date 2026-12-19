@@ -9,10 +9,10 @@ $states = IndiaStandards::stateNames();
   <div class="onboarding-wrap">
     <div class="onboarding-topbar">
       <div class="auth-logo-row">
-        <div class="auth-logo-badge" style="width:36px;height:36px;font-size:13px">RM</div>
+        <div class="brand-mark" style="width:36px;height:36px;font-size:14px">RF</div>
         <div>
-          <div style="font-weight:800;font-size:15px;color:#0f172a">RiceMill ERP — New License Setup</div>
-          <div style="font-size:12px;color:#64748b">Signed in as <?= Formatter::e($authUser['full_name'] ?? 'Operator') ?> (Single-Mill License Lock Active)</div>
+          <div style="font-weight:800;font-size:15px;color:#0f172a">RiceFlow ERP — New License Setup</div>
+          <div style="font-size:12px;color:#64748b">SBL Prime Enterprises Private Limited &bull; Single-Mill License Lock Active</div>
         </div>
       </div>
 

@@ -182,9 +182,9 @@ if ($ready) {
     $unauthApi = httpReq("{$baseUrl}/api/dashboard", 'GET', null, ['Accept: application/json']);
     check($unauthApi['code'] === 401, 'Protected /api/dashboard rejects unauthenticated requests with 401');
 
-    // Load /login and verify NO secret credentials exposed & Book-Keeping desktop UI renders
+    // Load /login and verify RiceFlow ERP Accountant UI without Pan-India copy or leaked secrets
     $loginPage = httpReq("{$baseUrl}/login", 'GET', null, [], $cookieFile);
-    check($loginPage['code'] === 200 && str_contains($loginPage['body'], 'Mill Book Keeping Sign In') && str_contains($loginPage['body'], 'auth-desktop-scene') && !stripos($loginPage['body'], 'pan-india'), 'GET /login renders Book-Keeping desktop UI without Pan-India copy');
+    check($loginPage['code'] === 200 && str_contains($loginPage['body'], 'RiceFlow ERP') && str_contains($loginPage['body'], 'SBL Prime Enterprises Private Limited') && str_contains($loginPage['body'], 'Commercial Rice Mill Management Software') && !stripos($loginPage['body'], 'pan-india'), 'GET /login renders RiceFlow ERP branding cleanly');
     check(!str_contains($loginPage['body'], 'M.zippy@909') && !str_contains($loginPage['body'], 'zippyenterprises26@gmail.com'), 'Login page keeps email & password strictly secret');
 
     $csrf = extractCsrf($loginPage['body']);

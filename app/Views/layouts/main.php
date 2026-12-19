@@ -36,10 +36,10 @@ foreach ($homeSections as $sKey => $sec) {
 
   <aside class="erp-sidebar" id="erp-sidebar">
     <a href="/" class="sidebar-brand">
-      <div class="brand-mark">RM</div>
+      <div class="brand-mark">RF</div>
       <div>
-        <div class="brand-title">RiceMill Books</div>
-        <div class="brand-sub">Mill Book Keeping &amp; ERP</div>
+        <div class="brand-title">RiceFlow ERP</div>
+        <div class="brand-sub">SBL Prime Enterprises Pvt. Ltd.</div>
       </div>
     </a>
 

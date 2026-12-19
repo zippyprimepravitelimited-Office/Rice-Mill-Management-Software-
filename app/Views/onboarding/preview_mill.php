@@ -10,9 +10,9 @@ $c = $company;
   <div class="onboarding-wrap">
     <div class="onboarding-topbar">
       <div class="auth-logo-row">
-        <div class="auth-logo-badge" style="width:36px;height:36px;font-size:13px">RM</div>
+        <div class="brand-mark" style="width:36px;height:36px;font-size:14px">RF</div>
         <div>
-          <div style="font-weight:800;font-size:15px;color:#0f172a">Your Rice Mill Details Preview</div>
+          <div style="font-weight:800;font-size:15px;color:#0f172a">RiceFlow ERP — Your Rice Mill Details Preview</div>
           <div style="font-size:12px;color:#64748b">Verify all statutory licenses &amp; plant details before opening Workspace Home</div>
         </div>
       </div>
