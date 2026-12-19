@@ -7,7 +7,7 @@ $cfg = $settings ?: [];
 <div class="page-header">
   <div>
     <h1 class="page-title">System &amp; Multi-Tenant Settings</h1>
-    <p class="page-subtitle">Mill enterprise profile, statutory FSSAI / GSTIN licenses &amp; Pan-India market parameters</p>
+    <p class="page-subtitle">Mill enterprise profile, statutory FSSAI / GSTIN licenses &amp; local mandi market parameters</p>
   </div>
   <a href="/" class="btn btn-secondary btn-sm">&#8592; Home Boxes</a>
 </div>

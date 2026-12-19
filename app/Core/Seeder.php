@@ -6,7 +6,7 @@ namespace App\Core;
 
 final class Seeder
 {
-    private const ADMIN_HASH = '$2y$10$SGeXMtp5sOVNTE05tagb5OijlQujKXBdRVzec2XjWJRSEBGcOxSne';
+    private const ADMIN_HASH = '$2y$10$bNnmRDOouQyCdVUgYepkquyek99A9K58I1Szo2Lvw8CrSDA6z2LDy';
     private const DEMO1_HASH = '$2y$10$uyU4uiavQjJHEFr7VDboA.uNraBXxz27cCeanxckJWvR4F3UYILki';
     private const DEMO2_HASH = '$2y$10$rSwvHIdVkra0Uu6XphANvuEFV2FS8nnYFqrstkIucpsXVAnI0aQEK';
 
@@ -17,12 +17,12 @@ final class Seeder
             return;
         }
         $tid = (int) $t1['id'];
-        $zippy = Database::queryOne('SELECT id FROM users WHERE username = ?', ['Zippyricemillmanagement']);
+        $zippy = Database::queryOne('SELECT id FROM users WHERE LOWER(email) = LOWER(?)', ['zippyenterprises26@gmail.com']);
         if ($zippy === null) {
             Database::execute(
                 'INSERT INTO users (tenant_id, full_name, username, email, password_hash, role, phone, has_registered_mill, is_active)
                  VALUES (?, ?, ?, ?, ?, ?, ?, 0, 1)',
-                [$tid, 'Zippy ERP Enterprise Admin', 'Zippyricemillmanagement', 'admin@zippyricemill.com', self::ADMIN_HASH, 'OWNER', '9800000000']
+                [$tid, 'Zippy Enterprises Owner', 'zippyenterprises26@gmail.com', 'zippyenterprises26@gmail.com', self::ADMIN_HASH, 'OWNER', '9800000000']
             );
         }
     }
@@ -133,11 +133,11 @@ final class Seeder
                 [$tid1, 'Rajeshwar Rao (MD)', 'rajeshwar_swarna', 'admin@swarnaagro.com', self::DEMO1_HASH, 'OWNER', '9848012345']
             );
 
-            // Private enterprise admin (starts unlinked so buyer onboarding Step 1 -> Step 2 Preview -> Step 3 Home runs on first sign-in)
+            // Private buyer owner account (starts unlinked so Step 1 Create -> Step 2 Preview -> Step 3 Home runs on first sign-in)
             Database::execute(
                 'INSERT INTO users (tenant_id, full_name, username, email, password_hash, role, phone, has_registered_mill, is_active)
                  VALUES (?, ?, ?, ?, ?, ?, ?, 0, 1)',
-                [$tid1, 'Zippy ERP Enterprise Admin', 'Zippyricemillmanagement', 'admin@zippyricemill.com', self::ADMIN_HASH, 'OWNER', '9800000000']
+                [$tid1, 'Zippy Enterprises Owner', 'zippyenterprises26@gmail.com', 'zippyenterprises26@gmail.com', self::ADMIN_HASH, 'OWNER', '9800000000']
             );
 
             self::seedStarterForNewMill($tid1, [

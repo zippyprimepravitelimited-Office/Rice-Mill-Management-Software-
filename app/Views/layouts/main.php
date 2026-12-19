@@ -38,8 +38,8 @@ foreach ($homeSections as $sKey => $sec) {
     <a href="/" class="sidebar-brand">
       <div class="brand-mark">RM</div>
       <div>
-        <div class="brand-title">RiceMill ERP</div>
-        <div class="brand-sub">Pan-India Operations</div>
+        <div class="brand-title">RiceMill Books</div>
+        <div class="brand-sub">Mill Book Keeping &amp; ERP</div>
       </div>
     </a>
 

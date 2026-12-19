@@ -57,9 +57,9 @@ echo "========================================================\n";
 $companies = Database::query('SELECT id, code, name FROM companies ORDER BY id ASC');
 check(count($companies) >= 2, 'Companies table seeded with Tenant 1 & Tenant 2');
 
-$zippyUser = Database::queryOne("SELECT * FROM users WHERE username = 'Zippyricemillmanagement'");
+$zippyUser = Database::queryOne("SELECT * FROM users WHERE LOWER(email) = 'zippyenterprises26@gmail.com'");
 check($zippyUser !== null && (int) $zippyUser['has_registered_mill'] === 0, 'Enterprise owner starts with has_registered_mill = 0');
-check(Auth::verifyPassword('M.Zippy@909software', (string) $zippyUser['password_hash']), 'Admin password verifies cleanly');
+check(Auth::verifyPassword('M.zippy@909', (string) $zippyUser['password_hash']), 'Admin password verifies cleanly');
 check(!Auth::verifyPassword('WrongPassword!', (string) $zippyUser['password_hash']), 'Wrong password safely rejected');
 
 $t1Purchases = Database::query('SELECT * FROM paddy_purchases WHERE tenant_id = 1');
@@ -182,19 +182,19 @@ if ($ready) {
     $unauthApi = httpReq("{$baseUrl}/api/dashboard", 'GET', null, ['Accept: application/json']);
     check($unauthApi['code'] === 401, 'Protected /api/dashboard rejects unauthenticated requests with 401');
 
-    // Load /login and verify NO secret password exposed
+    // Load /login and verify NO secret credentials exposed & Book-Keeping desktop UI renders
     $loginPage = httpReq("{$baseUrl}/login", 'GET', null, [], $cookieFile);
-    check($loginPage['code'] === 200 && str_contains($loginPage['body'], 'Mill Operator Sign In'), 'GET /login renders Accountant split-screen login');
-    check(!str_contains($loginPage['body'], 'M.Zippy@909software') && !str_contains($loginPage['body'], 'Zippyricemillmanagement'), 'Login page keeps admin credentials strictly secret');
+    check($loginPage['code'] === 200 && str_contains($loginPage['body'], 'Mill Book Keeping Sign In') && str_contains($loginPage['body'], 'auth-desktop-scene') && !stripos($loginPage['body'], 'pan-india'), 'GET /login renders Book-Keeping desktop UI without Pan-India copy');
+    check(!str_contains($loginPage['body'], 'M.zippy@909') && !str_contains($loginPage['body'], 'zippyenterprises26@gmail.com'), 'Login page keeps email & password strictly secret');
 
     $csrf = extractCsrf($loginPage['body']);
     check($csrf !== '', 'Login page embeds CSRF token');
 
-    // Sign in as Zippyricemillmanagement
+    // Sign in with zippyenterprises26@gmail.com
     $loginPost = httpReq("{$baseUrl}/login", 'POST', [
         '_csrf_token' => $csrf,
-        'identity' => 'Zippyricemillmanagement',
-        'password' => 'M.Zippy@909software',
+        'identity' => 'zippyenterprises26@gmail.com',
+        'password' => 'M.zippy@909',
     ], [], $cookieFile);
     check($loginPost['code'] === 302 && $loginPost['location'] === '/onboarding/mill', 'Post-login redirects buyer to Step 1 /onboarding/mill');
 
@@ -293,7 +293,7 @@ if ($ready) {
     ], $apiHeaders, $cookieFile);
     check($crossTenantP4['code'] === 422, 'M4 blocks cross-tenant godown/variety access cleanly');
 
-    $varRow = Database::queryOne("SELECT pv.id AS vid, g.id AS gid FROM paddy_varieties pv INNER JOIN godowns g ON g.tenant_id = pv.tenant_id WHERE pv.tenant_id = (SELECT tenant_id FROM users WHERE username = 'Zippyricemillmanagement') LIMIT 1");
+    $varRow = Database::queryOne("SELECT pv.id AS vid, g.id AS gid FROM paddy_varieties pv INNER JOIN godowns g ON g.tenant_id = pv.tenant_id WHERE pv.tenant_id = (SELECT tenant_id FROM users WHERE LOWER(email) = 'zippyenterprises26@gmail.com') LIMIT 1");
     $p4 = httpReq("{$baseUrl}/api/purchases", 'POST', [
         'supplier_id' => $farmerId,
         'paddy_variety_id' => (int) ($varRow['vid'] ?? 0),
